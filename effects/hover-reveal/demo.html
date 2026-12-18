@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hover Reveal — full demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Hover Reveal: a before-and-after photo card that opens on hover, focus, or tap.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-hover-reveal"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Hover Reveal</strong></p>
+  </header>
+
+  <main>
+    <div class="fx-hr" data-fx-hr>
+      <button class="fx-hr__card" type="button" aria-pressed="false" aria-label="Before and after yard photo. Hover, focus, or tap to show the finished result.">
+        <span class="fx-hr__photo fx-hr__photo--before" aria-hidden="true"></span>
+        <span class="fx-hr__photo fx-hr__photo--after" aria-hidden="true"></span>
+        <span class="fx-hr__shade" aria-hidden="true"></span>
+
+        <span class="fx-hr__badge fx-hr__badge--before" aria-hidden="true">Before</span>
+        <span class="fx-hr__badge fx-hr__badge--after" aria-hidden="true">After</span>
+
+        <span class="fx-hr__caption" aria-hidden="true">
+          <span class="fx-hr__eyebrow">Curb appeal, restored</span>
+          <span class="fx-hr__titles">
+            <span class="fx-hr__title fx-hr__title--before">A tired yard, one weekend to go.</span>
+            <span class="fx-hr__title fx-hr__title--after">The yard the whole street notices.</span>
+          </span>
+          <span class="fx-hr__hint">Hover or tap to reveal</span>
+        </span>
+      </button>
+    </div>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

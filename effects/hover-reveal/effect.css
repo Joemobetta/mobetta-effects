@@ -1,0 +1,270 @@
+/* Hover Reveal — a before/after photo card that opens on hover, focus or tap.
+   Scoped to .fx-hr. No libraries. Artwork is embedded when you copy the code. */
+
+.fx-hr,
+.fx-hr *,
+.fx-hr *::before,
+.fx-hr *::after {
+  box-sizing: border-box;
+}
+
+.fx-hr {
+  --fx-hr-accent: #c7f85a;
+  --fx-hr-ink: #f3f6e9;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: clamp(20px, 3.6vw, 48px) clamp(16px, 4vw, 48px);
+  background:
+    radial-gradient(ellipse 56% 56% at 84% 14%, rgba(199, 248, 90, 0.11), transparent 66%),
+    radial-gradient(ellipse 48% 50% at 8% 90%, rgba(255, 181, 120, 0.08), transparent 70%),
+    #07110c;
+  color: var(--fx-hr-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-hr__card {
+  position: relative;
+  display: block;
+  width: min(100%, 460px);
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(243, 246, 233, 0.16);
+  border-radius: clamp(20px, 2.4vw, 28px);
+  background: #0d1f16;
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+  transform: translateZ(0);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.5s ease,
+    border-color 0.3s ease;
+}
+
+.fx-hr__card:hover,
+.fx-hr__card:focus-visible {
+  border-color: rgba(199, 248, 90, 0.45);
+  box-shadow: 0 38px 80px rgba(0, 0, 0, 0.52);
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.fx-hr__card:focus-visible {
+  outline: 3px solid var(--fx-hr-accent);
+  outline-offset: 5px;
+}
+
+.fx-hr__photo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.fx-hr__photo--before {
+  z-index: 0;
+  background-image: url("assets/before.svg");
+  transform: scale(1.02);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fx-hr__photo--after {
+  z-index: 1;
+  background-image: url("assets/after.svg");
+  opacity: 0;
+  clip-path: circle(0% at 84% 16%);
+  transform: scale(1.08);
+  transition:
+    opacity 0.4s ease,
+    clip-path 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fx-hr__card:hover .fx-hr__photo--before,
+.fx-hr__card:focus-visible .fx-hr__photo--before,
+.fx-hr__card.is-revealed .fx-hr__photo--before {
+  transform: scale(1);
+}
+
+.fx-hr__card:hover .fx-hr__photo--after,
+.fx-hr__card:focus-visible .fx-hr__photo--after,
+.fx-hr__card.is-revealed .fx-hr__photo--after {
+  opacity: 1;
+  clip-path: circle(150% at 84% 16%);
+  transform: scale(1);
+}
+
+.fx-hr__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(4, 12, 8, 0.18) 0%, rgba(4, 12, 8, 0) 34%, rgba(4, 12, 8, 0.84) 100%);
+  pointer-events: none;
+}
+
+.fx-hr__badge {
+  position: absolute;
+  top: clamp(12px, 1.8vw, 18px);
+  z-index: 3;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.56rem, 0.8vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fx-hr__badge--before {
+  left: clamp(12px, 1.8vw, 18px);
+  border: 1px solid rgba(243, 246, 233, 0.24);
+  background: rgba(6, 16, 11, 0.74);
+  color: #f3f6e9;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.fx-hr__badge--after {
+  right: clamp(12px, 1.8vw, 18px);
+  background: var(--fx-hr-accent);
+  color: #07120b;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.fx-hr__card:hover .fx-hr__badge--after,
+.fx-hr__card:focus-visible .fx-hr__badge--after,
+.fx-hr__card.is-revealed .fx-hr__badge--after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-hr__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: clamp(16px, 2.4vw, 24px);
+  pointer-events: none;
+}
+
+.fx-hr__eyebrow {
+  color: var(--fx-hr-accent);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.55rem, 0.78vw, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fx-hr__titles {
+  display: grid;
+  width: 100%;
+}
+
+.fx-hr__title {
+  grid-area: 1 / 1;
+  max-width: 15ch;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fx-hr__title--after {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.fx-hr__card:hover .fx-hr__title--before,
+.fx-hr__card:focus-visible .fx-hr__title--before,
+.fx-hr__card.is-revealed .fx-hr__title--before {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.fx-hr__card:hover .fx-hr__title--after,
+.fx-hr__card:focus-visible .fx-hr__title--after,
+.fx-hr__card.is-revealed .fx-hr__title--after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-hr__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  color: rgba(243, 246, 233, 0.78);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.55rem, 0.78vw, 0.64rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fx-hr__hint::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--fx-hr-accent);
+  box-shadow: 0 0 0 3px rgba(199, 248, 90, 0.18);
+}
+
+@media (max-width: 640px) {
+  .fx-hr__card {
+    width: min(100%, 400px);
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hr__card,
+  .fx-hr__photo,
+  .fx-hr__badge,
+  .fx-hr__title {
+    transition: none !important;
+  }
+
+  .fx-hr__card:hover,
+  .fx-hr__card:focus-visible {
+    transform: none;
+  }
+
+  .fx-hr__photo--before,
+  .fx-hr__photo--after,
+  .fx-hr__title--after,
+  .fx-hr__badge--after {
+    transform: none;
+  }
+
+  .fx-hr__title--before {
+    transform: none !important;
+  }
+}
