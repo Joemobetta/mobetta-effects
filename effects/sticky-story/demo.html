@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticky Story — full demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Sticky Story: a pinned text column beside pictures that scroll past.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-sticky-story"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Sticky Story</strong></p>
+  </header>
+
+  <main>
+    <section class="fx-story" data-fx-story aria-label="How a Joegetta MoBetta visit works">
+      <div class="fx-story__text">
+        <p class="fx-story__kicker">The MoBetta method</p>
+
+        <ol class="fx-story__steps">
+          <li class="fx-story__step is-active" data-story-step>
+            <span class="fx-story__num" aria-hidden="true">01</span>
+            <div class="fx-story__copy">
+              <h3>We walk it together.</h3>
+              <p>You tell us what bugs you. We check the grass, the beds, and the edges, then write a simple plan.</p>
+            </div>
+          </li>
+          <li class="fx-story__step" data-story-step>
+            <span class="fx-story__num" aria-hidden="true">02</span>
+            <div class="fx-story__copy">
+              <h3>We show up ready.</h3>
+              <p>Mowers, trimmers, and a clear plan for the beds and edges. You get a tidy yard without giving up your Saturday.</p>
+            </div>
+          </li>
+          <li class="fx-story__step" data-story-step>
+            <span class="fx-story__num" aria-hidden="true">03</span>
+            <div class="fx-story__copy">
+              <h3>You come home to better.</h3>
+              <p>We clean every edge, blow off the walkway, and leave the curb looking like the best one on the block.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="fx-story__foot">Mow. Edge. Clean up. Done.</p>
+      </div>
+
+      <div class="fx-story__media">
+        <figure class="fx-story__figure" data-story-figure>
+          <div class="fx-story__frame">
+            <img src="assets/story-1.svg" alt="A freshly mowed front lawn with clean stripes and a tidy walkway." width="1200" height="800" loading="lazy">
+            <figcaption><span aria-hidden="true">01 / 03</span> A clean cut, every pass</figcaption>
+          </div>
+        </figure>
+        <figure class="fx-story__figure" data-story-figure>
+          <div class="fx-story__frame">
+            <img src="assets/story-2.svg" alt="Fresh dark mulch, steel edging, clipped shrubs and bright tulips in a garden bed." width="1200" height="800" loading="lazy">
+            <figcaption><span aria-hidden="true">02 / 03</span> Beds that look cared for</figcaption>
+          </div>
+        </figure>
+        <figure class="fx-story__figure" data-story-figure>
+          <div class="fx-story__frame">
+            <img src="assets/story-3.svg" alt="A clean paver walkway with warm path lights and potted flowers at dusk." width="1200" height="800" loading="lazy">
+            <figcaption><span aria-hidden="true">03 / 03</span> Details that finish the job</figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe8ff"/>
+      <stop offset="1" stop-color="#f8f2df"/>
+    </linearGradient>
+    <linearGradient id="bush" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#63b765"/>
+      <stop offset="1" stop-color="#2b7342"/>
+    </linearGradient>
+    <linearGradient id="mulch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d3a25"/>
+      <stop offset="1" stop-color="#3b2417"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63b84c"/>
+      <stop offset="1" stop-color="#2f7f3d"/>
+    </linearGradient>
+    <pattern id="mulchChips" width="76" height="48" patternUnits="userSpaceOnUse">
+      <rect x="6" y="8" width="18" height="5" rx="2.5" fill="#8a5c3b" transform="rotate(-16 6 8)"/>
+      <rect x="38" y="18" width="22" height="6" rx="3" fill="#2f1d12" transform="rotate(22 38 18)" opacity=".75"/>
+      <rect x="14" y="34" width="15" height="5" rx="2.5" fill="#996844" transform="rotate(12 14 34)"/>
+      <rect x="54" y="38" width="13" height="4" rx="2" fill="#2b1a10" transform="rotate(-26 54 38)" opacity=".8"/>
+      <rect x="44" y="4" width="11" height="4" rx="2" fill="#a06f49" transform="rotate(8 44 4)"/>
+    </pattern>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3bd" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff3bd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- soft morning sky -->
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="1030" cy="80" r="190" fill="url(#sunGlow)"/>
+  <circle cx="1030" cy="80" r="58" fill="#ffe9a3"/>
+
+  <!-- trees behind the fence -->
+  <g fill="#5d9a6b">
+    <circle cx="80" cy="90" r="105"/>
+    <circle cx="180" cy="60" r="76"/>
+    <circle cx="1140" cy="70" r="110"/>
+    <circle cx="1020" cy="70" r="68"/>
+  </g>
+  <g fill="#4a8860" opacity=".7">
+    <circle cx="120" cy="150" r="70"/>
+    <circle cx="1120" cy="130" r="80"/>
+  </g>
+
+  <!-- picket fence -->
+  <g fill="#f3eddf" stroke="#d8cfba" stroke-width="2">
+    <path d="M8 152 Q31 112 54 152 V 330 H8 Z"/>
+    <path d="M70 152 Q93 112 116 152 V 330 H70 Z"/>
+    <path d="M132 152 Q155 112 178 152 V 330 H132 Z"/>
+    <path d="M194 152 Q217 112 240 152 V 330 H194 Z"/>
+    <path d="M256 152 Q279 112 302 152 V 330 H256 Z"/>
+    <path d="M318 152 Q341 112 364 152 V 330 H318 Z"/>
+    <path d="M380 152 Q403 112 426 152 V 330 H380 Z"/>
+    <path d="M442 152 Q465 112 488 152 V 330 H442 Z"/>
+    <path d="M504 152 Q527 112 550 152 V 330 H504 Z"/>
+    <path d="M566 152 Q589 112 612 152 V 330 H566 Z"/>
+    <path d="M628 152 Q651 112 674 152 V 330 H628 Z"/>
+    <path d="M690 152 Q713 112 736 152 V 330 H690 Z"/>
+    <path d="M752 152 Q775 112 798 152 V 330 H752 Z"/>
+    <path d="M814 152 Q837 112 860 152 V 330 H814 Z"/>
+    <path d="M876 152 Q899 112 922 152 V 330 H876 Z"/>
+    <path d="M938 152 Q961 112 984 152 V 330 H938 Z"/>
+    <path d="M1000 152 Q1023 112 1046 152 V 330 H1000 Z"/>
+    <path d="M1062 152 Q1085 112 1108 152 V 330 H1062 Z"/>
+    <path d="M1124 152 Q1147 112 1170 152 V 330 H1124 Z"/>
+  </g>
+  <rect x="0" y="176" width="1200" height="13" fill="#e5dcc9"/>
+  <rect x="0" y="262" width="1200" height="13" fill="#e5dcc9"/>
+
+  <!-- topiary shrubs -->
+  <g>
+    <circle cx="220" cy="430" r="128" fill="url(#bush)"/>
+    <circle cx="590" cy="418" r="140" fill="url(#bush)"/>
+    <circle cx="960" cy="430" r="132" fill="url(#bush)"/>
+    <circle cx="390" cy="474" r="86" fill="#3a8a4e"/>
+    <circle cx="790" cy="474" r="90" fill="#3a8a4e"/>
+    <g fill="#8bd184" opacity=".28">
+      <ellipse cx="176" cy="384" rx="58" ry="34" transform="rotate(-28 176 384)"/>
+      <ellipse cx="540" cy="366" rx="66" ry="38" transform="rotate(-28 540 366)"/>
+      <ellipse cx="910" cy="380" rx="60" ry="34" transform="rotate(-28 910 380)"/>
+      <ellipse cx="356" cy="444" rx="34" ry="20" transform="rotate(-28 356 444)"/>
+      <ellipse cx="754" cy="444" rx="36" ry="20" transform="rotate(-28 754 444)"/>
+    </g>
+    <g fill="#25653a" opacity=".38">
+      <circle cx="272" cy="492" r="52"/>
+      <circle cx="650" cy="490" r="58"/>
+      <circle cx="1020" cy="494" r="52"/>
+      <circle cx="430" cy="520" r="34"/>
+      <circle cx="836" cy="524" r="36"/>
+    </g>
+  </g>
+
+  <!-- fresh lawn under the edging -->
+  <rect x="0" y="672" width="1200" height="128" fill="url(#lawn)"/>
+  <g fill="#ffffff" opacity=".08">
+    <polygon points="0,800 190,672 310,672 120,800"/>
+    <polygon points="300,800 430,672 550,672 420,800"/>
+    <polygon points="640,800 700,672 820,672 760,800"/>
+    <polygon points="960,800 980,672 1100,672 1080,800"/>
+  </g>
+
+  <!-- fresh mulch bed -->
+  <path d="M0 470 C 200 442 400 458 600 462 C 800 466 1000 440 1200 470 L1200 686 C 1010 674 810 696 600 686 C 380 676 180 700 0 684 Z" fill="url(#mulch)"/>
+  <path d="M0 470 C 200 442 400 458 600 462 C 800 466 1000 440 1200 470 L1200 686 C 1010 674 810 696 600 686 C 380 676 180 700 0 684 Z" fill="url(#mulchChips)"/>
+  <path d="M0 470 C 200 442 400 458 600 462 C 800 466 1000 440 1200 470" fill="none" stroke="#2b1a10" stroke-width="16" opacity=".35"/>
+
+  <!-- steel edging -->
+  <path d="M0 686 C 180 702 380 678 600 688 C 810 698 1010 676 1200 688" fill="none" stroke="#232c2a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M0 681 C 180 697 380 673 600 683 C 810 693 1010 671 1200 683" fill="none" stroke="#c9d3cf" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+
+  <!-- tulips and leaves -->
+  <g fill="none" stroke="#3f8f4f" stroke-width="6" stroke-linecap="round">
+    <path d="M142 654 C 136 604 138 556 142 512"/>
+    <path d="M206 646 C 198 594 196 544 204 484"/>
+    <path d="M952 650 C 956 610 962 580 976 552"/>
+    <path d="M1086 648 C 1082 612 1080 576 1076 548"/>
+    <path d="M330 652 C 334 624 340 606 350 588"/>
+    <path d="M494 658 C 498 630 504 612 514 592"/>
+  </g>
+  <g fill="#3f8f4f">
+    <ellipse cx="122" cy="606" rx="12" ry="34" transform="rotate(-34 122 606)"/>
+    <ellipse cx="160" cy="626" rx="11" ry="30" transform="rotate(32 160 626)"/>
+    <ellipse cx="220" cy="576" rx="13" ry="38" transform="rotate(30 220 576)"/>
+    <ellipse cx="188" cy="604" rx="12" ry="34" transform="rotate(-34 188 604)"/>
+    <ellipse cx="970" cy="612" rx="12" ry="32" transform="rotate(30 970 612)"/>
+    <ellipse cx="940" cy="612" rx="11" ry="30" transform="rotate(-30 940 612)"/>
+    <ellipse cx="1098" cy="610" rx="12" ry="32" transform="rotate(30 1098 610)"/>
+    <ellipse cx="1062" cy="602" rx="11" ry="32" transform="rotate(-34 1062 602)"/>
+    <ellipse cx="316" cy="640" rx="10" ry="26" transform="rotate(-32 316 640)"/>
+    <ellipse cx="366" cy="640" rx="10" ry="26" transform="rotate(32 366 640)"/>
+    <ellipse cx="480" cy="644" rx="10" ry="26" transform="rotate(-32 480 644)"/>
+    <ellipse cx="530" cy="644" rx="10" ry="26" transform="rotate(32 530 644)"/>
+  </g>
+
+  <!-- tulip heads -->
+  <g transform="translate(142 512)">
+    <path d="M0 0 C -22 -10 -26 -42 -16 -58 C -7 -46 -3 -44 0 -54 C 3 -44 7 -46 16 -58 C 26 -42 22 -10 0 0 Z" fill="#ff8e7a"/>
+    <path d="M-2 0 C -10 -16 -12 -36 -8 -48" fill="none" stroke="#ffc0b3" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g transform="translate(204 486)">
+    <path d="M0 0 C -22 -10 -26 -42 -16 -58 C -7 -46 -3 -44 0 -54 C 3 -44 7 -46 16 -58 C 26 -42 22 -10 0 0 Z" fill="#ffb347"/>
+    <path d="M-2 0 C -10 -16 -12 -36 -8 -48" fill="none" stroke="#ffe0a3" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g transform="translate(978 552)">
+    <path d="M0 0 C -22 -10 -26 -42 -16 -58 C -7 -46 -3 -44 0 -54 C 3 -44 7 -46 16 -58 C 26 -42 22 -10 0 0 Z" fill="#e9799d"/>
+    <path d="M-2 0 C -10 -16 -12 -36 -8 -48" fill="none" stroke="#ffc3d5" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g transform="translate(1074 546)">
+    <path d="M0 0 C -22 -10 -26 -42 -16 -58 C -7 -46 -3 -44 0 -54 C 3 -44 7 -46 16 -58 C 26 -42 22 -10 0 0 Z" fill="#fff4e3"/>
+    <path d="M-2 0 C -10 -16 -12 -36 -8 -48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <g transform="translate(350 588) scale(.7)">
+    <path d="M0 0 C -22 -10 -26 -42 -16 -58 C -7 -46 -3 -44 0 -54 C 3 -44 7 -46 16 -58 C 26 -42 22 -10 0 0 Z" fill="#c08cff"/>
+    <path d="M-2 0 C -10 -16 -12 -36 -8 -48" fill="none" stroke="#e5cfff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <g transform="translate(514 590) scale(.72)">
+    <path d="M0 0 C -22 -10 -26 -42 -16 -58 C -7 -46 -3 -44 0 -54 C 3 -44 7 -46 16 -58 C 26 -42 22 -10 0 0 Z" fill="#ff6b5f"/>
+    <path d="M-2 0 C -10 -16 -12 -36 -8 -48" fill="none" stroke="#ffb7b0" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  </g>
+
+  <!-- small grasses -->
+  <g fill="none" stroke="#4d8e56" stroke-width="5" stroke-linecap="round">
+    <path d="M652 656 q-8 -34 -24 -52 M652 656 q0 -42 6 -64 M652 656 q12 -32 28 -46 M652 656 q-22 -22 -40 -28"/>
+    <path d="M760 660 q-8 -30 -22 -46 M760 660 q0 -38 6 -56 M760 660 q10 -28 24 -40"/>
+    <path d="M52 660 q-8 -30 -22 -46 M52 660 q0 -38 6 -56 M52 660 q10 -28 24 -40"/>
+  </g>
+
+  <!-- butterfly -->
+  <g transform="translate(700 250) rotate(-12)">
+    <ellipse cx="-12" cy="-8" rx="18" ry="12" fill="#ffd166" transform="rotate(-28 -12 -8)"/>
+    <ellipse cx="12" cy="-8" rx="18" ry="12" fill="#ffd166" transform="rotate(28 12 -8)"/>
+    <ellipse cx="-10" cy="9" rx="12" ry="8" fill="#ffb347" transform="rotate(24 -10 9)"/>
+    <ellipse cx="10" cy="9" rx="12" ry="8" fill="#ffb347" transform="rotate(-24 10 9)"/>
+    <rect x="-2" y="-12" width="4" height="26" rx="2" fill="#3a2b22"/>
+  </g>
+</svg>
