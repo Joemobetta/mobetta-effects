@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoBetta Effects — Copy-paste motion for small business websites</title>
+  <meta name="description" content="A free library of eight polished special effects for small business websites. Preview each effect live, copy one small block of HTML, CSS and JavaScript, and paste it into any page.">
+  <meta name="theme-color" content="#06100b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+</head>
+<body>
+  <a class="skip-link" href="#effects">Skip to the effects</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="MoBetta Effects, back to top">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2"/></svg>
+        </span>
+        <span class="brand__name">MoBetta <em>Effects</em></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#effects">Effects</a>
+        <a href="#how">How it works</a>
+        <a class="site-nav__cta" href="https://joemobetta.com" target="_blank" rel="noopener">joemobetta.com <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> A special effects library for small business websites</p>
+          <h1 class="hero__title" id="hero-title">
+            Your website,<br>
+            <span class="hero__serif">with a little more life.</span>
+          </h1>
+          <p class="hero__lede">Eight polished effects you can preview, copy, and paste into any site. No frameworks. No build step. No design degree needed.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#effects">Browse the effects <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+          <dl class="hero__stats" aria-label="Library at a glance">
+            <div><dt>Effects</dt><dd>08</dd></div>
+            <div><dt>Libraries to install</dt><dd>00</dd></div>
+            <div><dt>Blocks to paste</dt><dd>01</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__disc"></div>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__dots"><i></i><i></i><i></i></span>
+              <code>your-website.html</code>
+            </div>
+            <pre class="code-card__code"><span class="c-com">&lt;!-- Drop in any effect --&gt;</span>
+<span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"fx-marquee"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;ul&gt;</span>Lawn mowing<span class="c-tag">&lt;/ul&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span>
+
+<span class="c-tag">&lt;style&gt;</span> <span class="c-com">/* the look */</span> <span class="c-tag">&lt;/style&gt;</span>
+<span class="c-tag">&lt;script&gt;</span> <span class="c-com">/* the motion */</span> <span class="c-tag">&lt;/script&gt;</span></pre>
+            <div class="code-card__status"><span class="code-card__pulse"></span> No build step needed</div>
+          </div>
+          <div class="hero__chip hero__chip--one">Preview live</div>
+          <div class="hero__chip hero__chip--two">Copy. Paste. Done.</div>
+          <div class="hero__sticker">
+            <svg class="hero__sticker-ring" viewBox="0 0 120 120" focusable="false">
+              <defs><path id="stickerCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path></defs>
+              <text><textPath href="#stickerCircle" startOffset="0">COPY · PASTE · LIVE · COPY · PASTE · LIVE · </textPath></text>
+            </svg>
+            <svg class="hero__sticker-star" viewBox="0 0 32 32" focusable="false"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="effects section" id="effects" aria-labelledby="effects-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">The effects</p>
+          <h2 id="effects-title">Pick a move. <span class="serif">Make it yours.</span></h2>
+          <p class="section__lede">Every card is live. Scroll inside a preview to test it. Then press <strong>Copy code</strong> and paste one block into your page.</p>
+        </div>
+
+        <div class="effects__grid" id="effects-grid"></div>
+
+        <noscript>
+          <div class="notice">
+            <p><strong>JavaScript is off.</strong> The live cards and copy buttons need it. You can still open each full demo directly:</p>
+            <ul class="notice__links">
+              <li><a href="effects/scroll-words/demo.html">Scroll Swap</a></li>
+              <li><a href="effects/sticky-story/demo.html">Sticky Story</a></li>
+              <li><a href="effects/before-after-slider/demo.html">Before / After Wipe</a></li>
+              <li><a href="effects/hover-reveal/demo.html">Hover Reveal</a></li>
+              <li><a href="effects/section-reveal/demo.html">Reveal on Scroll</a></li>
+              <li><a href="effects/number-counter/demo.html">Count Up Stats</a></li>
+              <li><a href="effects/headline-reveal/demo.html">Staggered Headline</a></li>
+              <li><a href="effects/marquee-ticker/demo.html">Service Ticker</a></li>
+            </ul>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="how section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="how__panel">
+          <div class="how__intro">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">From “ooh” to live in <span class="serif">three steps.</span></h2>
+            <p class="section__lede">You do not need to touch a framework, a terminal, or a designer. If you can paste text into a page, you can do this.</p>
+            <ul class="how__checks" aria-label="Built into every effect">
+              <li>Plain HTML, CSS and JavaScript</li>
+              <li>Keyboard-friendly controls</li>
+              <li>Reduced-motion fallback</li>
+              <li>Artwork built into the code</li>
+            </ul>
+          </div>
+
+          <ol class="how__steps">
+            <li class="how-step">
+              <span class="how-step__num" aria-hidden="true">01</span>
+              <div>
+                <h3>Try it live</h3>
+                <p>Scroll, hover, drag, or tab through any preview. Open the full demo to see the effect by itself.</p>
+              </div>
+            </li>
+            <li class="how-step">
+              <span class="how-step__num" aria-hidden="true">02</span>
+              <div>
+                <h3>Copy one block</h3>
+                <p>Press <strong>Copy code</strong>. You get the markup, the styles, and a little vanilla JavaScript. Images come built in.</p>
+              </div>
+            </li>
+            <li class="how-step">
+              <span class="how-step__num" aria-hidden="true">03</span>
+              <div>
+                <h3>Paste it in</h3>
+                <p>Drop the block into the HTML where you want the effect. Save your page. That is the whole install.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand" href="#top" aria-label="MoBetta Effects, back to top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2"/></svg>
+          </span>
+          <span class="brand__name">MoBetta <em>Effects</em></span>
+        </a>
+        <p>A small, free effects library from <a href="https://joemobetta.com" target="_blank" rel="noopener">Joegetta MoBetta LLC</a> — lawn care and home services in Gladstone, Missouri.</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="#effects">Effects</a>
+        <a href="#how">How it works</a>
+        <a href="README.md">README</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </nav>
+    </div>
+    <div class="wrap site-footer__fine">
+      <p>© 2026 Joegetta MoBetta LLC. Made to be copied.</p>
+      <p>Gladstone, MO · Built as plain static files.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="assets/js/gallery.js"></script>
+</body>
+</html>
