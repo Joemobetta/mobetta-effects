@@ -1,0 +1,7 @@
+# Minimal Cloudflare Pages configuration for this static site.
+# Deploy from the repository root with no build step:
+#   npx wrangler pages deploy
+
+name = "mobetta-effects"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-18"

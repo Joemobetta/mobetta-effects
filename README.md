@@ -30,6 +30,7 @@ npx serve .
 .
 ├── index.html                  # Gallery: live cards, copy buttons, how-it-works
 ├── README.md
+├── wrangler.toml               # Cloudflare Pages config: repo root, no build step
 ├── assets/
 │   ├── favicon.svg
 │   ├── css/gallery.css         # Gallery styles only
@@ -242,19 +243,35 @@ The generated text is cached in memory for that page view, so pressing Copy agai
 
 ## Deploy to Cloudflare Pages
 
-Everything here is static. There is no build command and no output folder.
+Everything here is static. There is no build step. The repository includes a minimal `wrangler.toml` file that serves the repository root:
+
+```toml
+name = "mobetta-effects"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-18"
+```
 
 ### Option A: connect a Git repository (recommended)
 
 1. Push this project to a GitHub repository.
 2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Pick the repository.
-4. Framework preset: **None**. Build command: leave empty. Build output directory: `/` (the repository root, where `index.html` lives).
+3. Pick the repository. Use `mobetta-effects` as the project name so it matches `wrangler.toml`.
+4. Framework preset: **None**. Build command: leave empty. Build output directory: `/` (the repository root, where `index.html` lives). The included `wrangler.toml` sets the output directory to `.` (the repository root).
 5. Save and deploy. Every push to the production branch redeploys the site.
 
-### Option B: direct upload
+### Option B: Wrangler CLI
 
-In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `assets/`, and `effects/`. Do not upload `README.md` or hidden `.git` files unless you want them public.
+With Wrangler installed and logged in to Cloudflare, deploy the root folder directly:
+
+```bash
+npx wrangler pages deploy
+```
+
+`wrangler.toml` supplies the project name (`mobetta-effects`) and the output directory (`.`), so no build step or folder arguments are needed.
+
+### Option C: direct upload
+
+In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `assets/`, and `effects/`. Do not upload `README.md`, `wrangler.toml`, or hidden `.git` files unless you want them public.
 
 The site needs no environment variables, no functions, and no server.
 
