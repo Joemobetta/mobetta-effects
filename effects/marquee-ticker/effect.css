@@ -1,0 +1,193 @@
+/* Service Ticker — a scrolling band of service names that pauses on hover.
+   Scoped to .fx-marquee. No libraries. Shows as a static list with no JavaScript
+   or with reduced motion. */
+
+.fx-marquee,
+.fx-marquee *,
+.fx-marquee *::before,
+.fx-marquee *::after {
+  box-sizing: border-box;
+}
+
+.fx-marquee {
+  --fx-marquee-accent: #c7f85a;
+  --fx-marquee-ink: #07120b;
+  --fx-marquee-speed: 30s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 22px);
+  min-height: 100vh;
+  padding: clamp(28px, 5vw, 64px) 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 58% 52% at 84% 10%, rgba(199, 248, 90, 0.12), transparent 66%),
+    radial-gradient(ellipse 46% 46% at 6% 94%, rgba(155, 216, 255, 0.07), transparent 70%),
+    #07110c;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-marquee__kicker,
+.fx-marquee__caption {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 88px);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.fx-marquee__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fx-marquee-accent);
+}
+
+.fx-marquee__kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  flex: none;
+  background: var(--fx-marquee-accent);
+}
+
+.fx-marquee__caption {
+  color: #92a596;
+}
+
+.fx-marquee__caption span {
+  margin: 0 0.3em;
+  color: var(--fx-marquee-accent);
+}
+
+.fx-marquee__band {
+  width: 112%;
+  margin-left: -6%;
+  padding: clamp(13px, 1.8vw, 21px) 0;
+  border-top: 2px solid #07120b;
+  border-bottom: 2px solid #07120b;
+  background: var(--fx-marquee-accent);
+  color: var(--fx-marquee-ink);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.34);
+  transform: rotate(-2.4deg);
+}
+
+.fx-marquee__viewport {
+  width: 100%;
+  padding-inline: clamp(16px, 5vw, 64px);
+}
+
+.fx-marquee__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fx-marquee__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  flex: none;
+  color: var(--fx-marquee-ink);
+  font-size: clamp(1.15rem, 2.7vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fx-marquee__list li::after {
+  content: "";
+  width: 0.3em;
+  height: 0.3em;
+  flex: none;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* Enhanced mode. JavaScript adds .is-ready and duplicates the list for a seamless loop. */
+.fx-marquee.is-ready .fx-marquee__viewport {
+  overflow: hidden;
+  padding-inline: 0;
+}
+
+.fx-marquee.is-ready .fx-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: fx-marquee-scroll var(--fx-marquee-speed) linear infinite;
+  will-change: transform;
+}
+
+.fx-marquee.is-ready .fx-marquee__list {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  padding-right: 0.5em;
+}
+
+.fx-marquee.is-ready:hover .fx-marquee__track,
+.fx-marquee.is-ready:focus-within .fx-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes fx-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .fx-marquee__band {
+    width: 116%;
+    margin-left: -8%;
+  }
+
+  .fx-marquee__list {
+    justify-content: flex-start;
+  }
+
+  .fx-marquee__list li {
+    font-size: clamp(1.15rem, 5.6vw, 1.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee.is-ready .fx-marquee__track {
+    animation: none;
+  }
+
+  .fx-marquee.is-ready .fx-marquee__viewport {
+    overflow: visible;
+    padding-inline: clamp(16px, 5vw, 64px);
+  }
+
+  .fx-marquee.is-ready .fx-marquee__track {
+    width: auto;
+  }
+
+  .fx-marquee.is-ready .fx-marquee__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .fx-marquee.is-ready .fx-marquee__list--clone {
+    display: none;
+  }
+}

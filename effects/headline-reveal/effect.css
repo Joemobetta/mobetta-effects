@@ -1,0 +1,252 @@
+/* Staggered Headline — a big hero title that rises word by word on load.
+   Scoped to .fx-hl. No libraries. Plain text shows with no JavaScript. */
+
+.fx-hl,
+.fx-hl *,
+.fx-hl *::before,
+.fx-hl *::after {
+  box-sizing: border-box;
+}
+
+.fx-hl {
+  --fx-hl-bg: #07110c;
+  --fx-hl-ink: #f3f6e9;
+  --fx-hl-muted: #a4b3a4;
+  --fx-hl-lime: #c7f85a;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: clamp(32px, 5vw, 76px) clamp(20px, 6vw, 88px);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--fx-hl-bg);
+  color: var(--fx-hl-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-hl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(243, 246, 233, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 246, 233, 0.045) 1px, transparent 1px);
+  background-size: clamp(48px, 6vw, 78px) clamp(48px, 6vw, 78px);
+  -webkit-mask-image: radial-gradient(ellipse 86% 86% at 40% 50%, #000 12%, transparent 76%);
+  mask-image: radial-gradient(ellipse 86% 86% at 40% 50%, #000 12%, transparent 76%);
+}
+
+.fx-hl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 52% 58% at 92% 8%, rgba(199, 248, 90, 0.17), transparent 66%),
+    radial-gradient(ellipse 46% 46% at 4% 96%, rgba(255, 181, 120, 0.08), transparent 70%),
+    linear-gradient(180deg, #08140e 0%, #07110c 100%);
+  pointer-events: none;
+}
+
+.fx-hl__spark {
+  position: absolute;
+  top: clamp(22px, 8vh, 90px);
+  right: clamp(-26px, 3vw, 56px);
+  z-index: 0;
+  width: clamp(110px, 15vw, 200px);
+  height: clamp(110px, 15vw, 200px);
+  color: var(--fx-hl-lime);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: fx-hl-spin 34s linear infinite;
+}
+
+.fx-hl__spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+}
+
+.fx-hl__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.fx-hl__kicker {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 clamp(18px, 2.4vw, 30px);
+  color: #cad8c5;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.6rem, 0.82vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  animation: fx-hl-fade 0.8s ease 0.05s both;
+}
+
+.fx-hl__kicker span {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-top: 0.42em;
+  border-radius: 50%;
+  background: var(--fx-hl-lime);
+  box-shadow: 0 0 0 4px rgba(199, 248, 90, 0.14);
+}
+
+.fx-hl__title {
+  max-width: 18ch;
+  margin: 0 0 clamp(20px, 2.6vw, 32px);
+  font-size: clamp(2.7rem, 7.2vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.fx-hl__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.fx-hl__word {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: fx-hl-rise 0.95s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms + 180ms);
+  will-change: transform;
+}
+
+.fx-hl__word--mark {
+  color: var(--fx-hl-lime);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.97em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-hl__sub {
+  max-width: 48ch;
+  margin: 0 0 clamp(20px, 2.4vw, 28px);
+  color: var(--fx-hl-muted);
+  font-size: clamp(0.98rem, 1.22vw, 1.14rem);
+  line-height: 1.66;
+  animation: fx-hl-fade 0.8s ease 0.78s both;
+}
+
+.fx-hl__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: fx-hl-fade 0.8s ease 0.92s both;
+}
+
+.fx-hl__tags li {
+  padding: 8px 13px;
+  border: 1px solid rgba(243, 246, 233, 0.16);
+  border-radius: 999px;
+  background: rgba(243, 246, 233, 0.035);
+  color: #dbe7d4;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.56rem, 0.76vw, 0.66rem);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.fx-hl__tags li:first-child {
+  border-color: rgba(199, 248, 90, 0.34);
+  background: rgba(199, 248, 90, 0.08);
+  color: var(--fx-hl-lime);
+}
+
+@keyframes fx-hl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(112%) rotate(4deg) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes fx-hl-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fx-hl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .fx-hl {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .fx-hl__title {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+    line-height: 0.95;
+  }
+
+  .fx-hl__spark {
+    top: 22px;
+    right: -24px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .fx-hl__sub {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hl__spark {
+    animation: none;
+  }
+
+  .fx-hl__kicker,
+  .fx-hl__sub,
+  .fx-hl__tags,
+  .fx-hl__word {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

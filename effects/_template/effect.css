@@ -1,0 +1,69 @@
+/* My Effect — one-line description of what it does and where it fits.
+   Scoped to .fx-my. No libraries. Content stays visible with no JavaScript. */
+
+.fx-my,
+.fx-my *,
+.fx-my *::before,
+.fx-my *::after {
+  box-sizing: border-box;
+}
+
+.fx-my {
+  --fx-my-bg: #07110c;
+  --fx-my-ink: #f3f6e9;
+  --fx-my-muted: #a4b3a4;
+  --fx-my-accent: #c7f85a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse 58% 52% at 86% 12%, rgba(199, 248, 90, 0.11), transparent 66%),
+    var(--fx-my-bg);
+  color: var(--fx-my-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-my__kicker {
+  margin: 0 0 12px;
+  color: var(--fx-my-accent);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-my__title {
+  max-width: 16ch;
+  margin: 0 0 14px;
+  font-size: clamp(2.1rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.fx-my__text {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--fx-my-muted);
+  font-size: clamp(0.96rem, 1.15vw, 1.08rem);
+  line-height: 1.65;
+}
+
+/* Enhanced motion goes below. Add .is-ready from JavaScript, and turn the
+   animation off inside @media (prefers-reduced-motion: reduce). */
+.fx-my.is-ready .fx-my__title {
+  /* Example: transition: transform 0.6s ease, opacity 0.6s ease; */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-my * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
