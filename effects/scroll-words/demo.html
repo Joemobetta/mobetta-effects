@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll Swap — full demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Scroll Swap: a headline that changes its phrase as you scroll.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-scroll-words"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Scroll Swap</strong></p>
+  </header>
+
+  <main>
+    <section class="fx-sw" data-fx-sw aria-label="Why choose Joegetta MoBetta">
+      <div class="fx-sw__track">
+        <div class="fx-sw__stage">
+          <p class="fx-sw__kicker">The weekend math</p>
+
+          <div class="fx-sw__lines">
+            <p class="fx-sw__line is-active" data-sw-line><span class="fx-sw__line-inner">You want a <em>lawn you love.</em></span></p>
+            <p class="fx-sw__line" data-sw-line><span class="fx-sw__line-inner">You do not want <em>another chore.</em></span></p>
+            <p class="fx-sw__line" data-sw-line><span class="fx-sw__line-inner">So we make it <em>look easy.</em></span></p>
+          </div>
+
+          <div class="fx-sw__bottom">
+            <p class="fx-sw__hint"><span aria-hidden="true">↓</span> Keep scrolling</p>
+            <div class="fx-sw__meter" aria-hidden="true"><span class="fx-sw__meter-fill"></span></div>
+            <p class="fx-sw__count" aria-hidden="true"><span data-sw-current>01</span> / 03</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* Reveal on Scroll — fades and lifts blocks the first time they enter the screen.
+   Scoped to .fx-reveal. No libraries. Fully visible with no JavaScript. */
+
+.fx-reveal,
+.fx-reveal *,
+.fx-reveal *::before,
+.fx-reveal *::after {
+  box-sizing: border-box;
+}
+
+.fx-reveal {
+  --fx-reveal-ink: #f3f6e9;
+  --fx-reveal-muted: #a4b3a4;
+  --fx-reveal-lime: #c7f85a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(28px, 4.6vw, 64px) clamp(20px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse 56% 46% at 90% 8%, rgba(199, 248, 90, 0.1), transparent 66%),
+    radial-gradient(ellipse 48% 48% at 4% 96%, rgba(155, 216, 255, 0.06), transparent 70%),
+    #07110c;
+  color: var(--fx-reveal-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-reveal__head {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto clamp(22px, 3vw, 34px);
+}
+
+.fx-reveal__kicker {
+  margin: 0 0 12px;
+  color: var(--fx-reveal-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-reveal__title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.fx-reveal__title em {
+  color: var(--fx-reveal-lime);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.96em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.fx-reveal__intro {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--fx-reveal-muted);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  line-height: 1.64;
+}
+
+.fx-reveal__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.3vw, 14px);
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.fx-reveal__item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(13px, 1.8vw, 18px);
+  padding: clamp(15px, 2vw, 22px) clamp(15px, 2.2vw, 24px);
+  border: 1px solid rgba(243, 246, 233, 0.11);
+  border-radius: clamp(15px, 1.8vw, 20px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+.fx-reveal__num {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3vw, 40px);
+  height: clamp(34px, 3vw, 40px);
+  flex: none;
+  border: 1px solid rgba(199, 248, 90, 0.34);
+  border-radius: 50%;
+  background: rgba(199, 248, 90, 0.07);
+  color: var(--fx-reveal-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.fx-reveal__item h3 {
+  margin: 2px 0 5px;
+  font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.fx-reveal__item p {
+  margin: 0;
+  color: var(--fx-reveal-muted);
+  font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+  line-height: 1.55;
+}
+
+/* Enhanced mode. JavaScript adds .is-ready when motion is welcome. */
+.fx-reveal.is-ready .fx-reveal__item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+  will-change: opacity, transform;
+}
+
+.fx-reveal.is-ready .fx-reveal__item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 560px) {
+  .fx-reveal__title {
+    font-size: clamp(1.95rem, 9vw, 2.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal__item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Count Up Stats — full demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Count Up Stats: review counts and business numbers that count up on scroll.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-number-counter"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Count Up Stats</strong></p>
+  </header>
+
+  <main>
+    <section class="fx-count" data-fx-count aria-label="Joegetta MoBetta by the numbers">
+      <div class="fx-count__head">
+        <p class="fx-count__kicker">By the numbers</p>
+        <h2 class="fx-count__title">Small business. <em>Big difference.</em></h2>
+      </div>
+
+      <dl class="fx-count__grid">
+        <div class="fx-count__card" data-count-card>
+          <dt class="fx-count__label">Five-star reviews</dt>
+          <dd class="fx-count__value">
+            <span class="fx-count__num" data-count-to="36" data-count-duration="1500" aria-hidden="true">36</span><span class="fx-count__suffix" data-count-suffix="" aria-hidden="true"></span>
+            <span class="fx-count__sr">36 five-star reviews</span>
+          </dd>
+        </div>
+        <div class="fx-count__card" data-count-card>
+          <dt class="fx-count__label">Yards transformed</dt>
+          <dd class="fx-count__value">
+            <span class="fx-count__num" data-count-to="250" data-count-duration="1900" aria-hidden="true">250</span><span class="fx-count__suffix" data-count-suffix="+" aria-hidden="true">+</span>
+            <span class="fx-count__sr">250 or more yards transformed</span>
+          </dd>
+        </div>
+        <div class="fx-count__card" data-count-card>
+          <dt class="fx-count__label">Happy neighbors</dt>
+          <dd class="fx-count__value">
+            <span class="fx-count__num" data-count-to="98" data-count-duration="1700" aria-hidden="true">98</span><span class="fx-count__suffix" data-count-suffix="%" aria-hidden="true">%</span>
+            <span class="fx-count__sr">98 percent happy neighbors</span>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="fx-count__note">Sample numbers for this demo. Change each <code>data-count-to</code> value to use your own.</p>
+    </section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>
