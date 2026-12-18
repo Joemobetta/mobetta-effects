@@ -1,0 +1,208 @@
+/* Before / After Wipe — a draggable comparison slider built on clip-path.
+   Scoped to .fx-ba. No libraries. Artwork is embedded when you copy the code. */
+
+.fx-ba,
+.fx-ba *,
+.fx-ba *::before,
+.fx-ba *::after {
+  box-sizing: border-box;
+}
+
+.fx-ba {
+  --fx-ba-pos: 50%;
+  --fx-ba-accent: #c7f85a;
+  --fx-ba-ink: #f3f6e9;
+  --fx-ba-muted: #94a697;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  min-height: 100vh;
+  padding: clamp(18px, 3.4vw, 48px) clamp(16px, 4vw, 48px);
+  background:
+    radial-gradient(ellipse 60% 60% at 82% 10%, rgba(199, 248, 90, 0.1), transparent 65%),
+    radial-gradient(ellipse 50% 52% at 6% 92%, rgba(155, 216, 255, 0.07), transparent 70%),
+    #07110c;
+  color: var(--fx-ba-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-ba__frame {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  aspect-ratio: 16 / 10;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgba(243, 246, 233, 0.16);
+  border-radius: clamp(16px, 2.2vw, 26px);
+  background: #0d1f16;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.fx-ba__frame:focus-visible {
+  outline: 3px solid var(--fx-ba-accent);
+  outline-offset: 4px;
+}
+
+.fx-ba__frame.is-dragging {
+  cursor: grabbing;
+}
+
+.fx-ba__layer {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.fx-ba__layer--before {
+  background-image: url("assets/before.svg");
+}
+
+.fx-ba__layer--after {
+  background-image: url("assets/after.svg");
+  clip-path: inset(0 0 0 var(--fx-ba-pos));
+  will-change: clip-path;
+}
+
+.fx-ba__tag {
+  position: absolute;
+  top: clamp(12px, 2vw, 20px);
+  z-index: 3;
+  padding: 8px 13px;
+  border: 1px solid rgba(243, 246, 233, 0.2);
+  border-radius: 999px;
+  background: rgba(6, 16, 11, 0.78);
+  color: var(--fx-ba-ink);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.56rem, 0.8vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.2s ease;
+}
+
+.fx-ba__tag--before {
+  left: clamp(12px, 2vw, 20px);
+}
+
+.fx-ba__tag--after {
+  right: clamp(12px, 2vw, 20px);
+  border-color: transparent;
+  background: var(--fx-ba-accent);
+  color: #07120b;
+}
+
+.fx-ba.is-before-hidden .fx-ba__tag--before,
+.fx-ba.is-after-hidden .fx-ba__tag--after {
+  opacity: 0;
+}
+
+.fx-ba__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--fx-ba-pos);
+  z-index: 4;
+  width: 0;
+  pointer-events: none;
+  will-change: left;
+}
+
+.fx-ba__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(6, 16, 11, 0.18), 0 0 18px rgba(0, 0, 0, 0.28);
+}
+
+.fx-ba__knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 5vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fx-ba-accent);
+  color: #07120b;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 0 6px rgba(6, 16, 11, 0.22);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fx-ba__knob svg {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fx-ba__frame:hover .fx-ba__knob,
+.fx-ba__frame:focus-visible .fx-ba__knob,
+.fx-ba__frame.is-dragging .fx-ba__knob {
+  transform: translate(-50%, -50%) scale(1.07);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.46), 0 0 0 7px rgba(199, 248, 90, 0.18);
+}
+
+.fx-ba__help,
+.fx-ba__noscript {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--fx-ba-muted);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.fx-ba__noscript {
+  color: #ffcf9e;
+}
+
+@media (max-width: 640px) {
+  .fx-ba {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .fx-ba__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .fx-ba__help {
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ba__knob,
+  .fx-ba__tag {
+    transition: none;
+  }
+}

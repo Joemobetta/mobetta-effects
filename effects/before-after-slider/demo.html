@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before / After Wipe — full demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Before / After Wipe: a draggable split-screen comparison slider.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-before-after-slider"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Before / After Wipe</strong></p>
+  </header>
+
+  <main>
+    <div class="fx-ba" data-fx-ba style="--fx-ba-pos: 50%">
+      <div class="fx-ba__frame" role="slider" tabindex="0" aria-label="Before and after lawn comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% after">
+        <div class="fx-ba__layer fx-ba__layer--before" role="img" aria-label="Before: a patchy, weedy lawn and a tired house"></div>
+        <div class="fx-ba__layer fx-ba__layer--after" role="img" aria-label="After: a striped green lawn, fresh flower beds and a clean walkway"></div>
+
+        <span class="fx-ba__tag fx-ba__tag--before" aria-hidden="true">Before</span>
+        <span class="fx-ba__tag fx-ba__tag--after" aria-hidden="true">After</span>
+
+        <div class="fx-ba__handle" aria-hidden="true">
+          <span class="fx-ba__line"></span>
+          <span class="fx-ba__knob">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <p class="fx-ba__help">Drag the handle, or focus it and use the arrow keys.</p>
+      <noscript><p class="fx-ba__noscript">JavaScript is off, so the split stays at 50%. Turn it on to drag the handle.</p></noscript>
+    </div>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>
