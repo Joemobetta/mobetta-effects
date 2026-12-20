@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testimonial Flow — premium demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Testimonial Flow: A calm auto-playing quote carousel with dots, arrows, pause on hover, and full keyboard support.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/testimonial-flow/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Testimonial Flow — premium demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Testimonial Flow: A calm auto-playing quote carousel with dots, arrows, pause on hover, and full keyboard support.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/testimonial-flow/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#premium"><span aria-hidden="true">←</span> All premium effects</a>
+    <p class="fx-demo__label">MoBetta <span class="fx-demo__pro">Premium</span> <span aria-hidden="true">/</span> <strong>Testimonial Flow</strong></p>
+  </header>
+
+  <main>
+<section class="fx-tf" data-fx-tf aria-label="Testimonial flow demo">
+  <div class="fx-tf__head">
+    <p class="fx-tf__eyebrow">Review carousel</p>
+    <h2 class="fx-tf__title">Good work travels <em>by word of mouth.</em></h2>
+  </div>
+
+  <div class="fx-tf__stage" data-tf-stage tabindex="0" role="group" aria-roledescription="carousel" aria-label="Sample customer testimonials">
+    <div class="fx-tf__viewport">
+      <div class="fx-tf__track" data-tf-track>
+        <figure class="fx-tf__slide is-active" data-tf-slide>
+          <div class="fx-tf__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Joe showed up when he said he would, and the yard looked better than it had in years. I did not have to chase anyone.”</blockquote>
+          <figcaption><strong>Maya R.</strong><span>Homeowner · Gladstone</span></figcaption>
+        </figure>
+        <figure class="fx-tf__slide" data-tf-slide aria-hidden="true">
+          <div class="fx-tf__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Booked a gutter clean and a pressure wash in one call. Fair price, no surprises, and the driveway looks new.”</blockquote>
+          <figcaption><strong>Derrick T.</strong><span>Homeowner · Northland</span></figcaption>
+        </figure>
+        <figure class="fx-tf__slide" data-tf-slide aria-hidden="true">
+          <div class="fx-tf__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“They cleared years of overgrowth from the fence line and hauled it all away. Neighbors already asked for their number.”</blockquote>
+          <figcaption><strong>Lena &amp; Chris</strong><span>Homeowners · Liberty</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="fx-tf__controls">
+      <button class="fx-tf__arrow" type="button" data-tf-prev aria-label="Previous testimonial">←</button>
+      <div class="fx-tf__dots" role="group" aria-label="Choose testimonial">
+        <button class="fx-tf__dot is-active" type="button" data-tf-dot="0" aria-label="Show testimonial 1" aria-current="true"></button>
+        <button class="fx-tf__dot" type="button" data-tf-dot="1" aria-label="Show testimonial 2"></button>
+        <button class="fx-tf__dot" type="button" data-tf-dot="2" aria-label="Show testimonial 3"></button>
+      </div>
+      <button class="fx-tf__arrow" type="button" data-tf-next aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+
+  <p class="fx-tf__hint">Sample quotes for preview. Use arrows, dots, or left and right keys.</p>
+</section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

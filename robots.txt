@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mobetta-effects.pages.dev/sitemap.xml

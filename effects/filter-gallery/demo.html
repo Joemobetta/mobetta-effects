@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filter Gallery — premium demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Filter Gallery: Animated filter chips sort a grid of project cards with a smooth, accessible reflow.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/filter-gallery/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Filter Gallery — premium demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Filter Gallery: Animated filter chips sort a grid of project cards with a smooth, accessible reflow.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/filter-gallery/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#premium"><span aria-hidden="true">←</span> All premium effects</a>
+    <p class="fx-demo__label">MoBetta <span class="fx-demo__pro">Premium</span> <span aria-hidden="true">/</span> <strong>Filter Gallery</strong></p>
+  </header>
+
+  <main>
+<section class="fx-fg" data-fx-fg aria-label="Filter gallery demo">
+  <div class="fx-fg__head">
+    <p class="fx-fg__eyebrow">Recent work</p>
+    <h2 class="fx-fg__title">Pick a project. <em>See the difference.</em></h2>
+  </div>
+
+  <div class="fx-fg__bar">
+    <div class="fx-fg__chips" role="group" aria-label="Filter projects">
+      <button class="fx-fg__chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="fx-fg__chip" type="button" data-filter="lawns" aria-pressed="false">Lawns</button>
+      <button class="fx-fg__chip" type="button" data-filter="home" aria-pressed="false">Home</button>
+      <button class="fx-fg__chip" type="button" data-filter="seasonal" aria-pressed="false">Seasonal</button>
+    </div>
+    <p class="fx-fg__count" aria-live="polite" data-fg-count>Showing 6 projects</p>
+  </div>
+
+  <div class="fx-fg__grid" data-fg-grid>
+    <article class="fx-fg__card" data-fg-card data-category="lawns">
+      <div class="fx-fg__art fx-fg__art--lawn"><span>Lawn</span></div>
+      <div class="fx-fg__meta"><h3>Striped lawn rescue</h3><p>Weekly mow + edge · Gladstone</p></div>
+    </article>
+    <article class="fx-fg__card" data-fg-card data-category="home">
+      <div class="fx-fg__art fx-fg__art--gutter"><span>Home</span></div>
+      <div class="fx-fg__meta"><h3>Gutter glow-up</h3><p>Clear flow + window wash · Northland</p></div>
+    </article>
+    <article class="fx-fg__card" data-fg-card data-category="seasonal">
+      <div class="fx-fg__art fx-fg__art--spring"><span>Seasonal</span></div>
+      <div class="fx-fg__meta"><h3>Spring cleanup</h3><p>Beds + leaves + first mow · Gladstone</p></div>
+    </article>
+    <article class="fx-fg__card" data-fg-card data-category="home">
+      <div class="fx-fg__art fx-fg__art--wash"><span>Home</span></div>
+      <div class="fx-fg__meta"><h3>Driveway reset</h3><p>Pressure wash + edge rinse · Liberty</p></div>
+    </article>
+    <article class="fx-fg__card" data-fg-card data-category="seasonal">
+      <div class="fx-fg__art fx-fg__art--leaves"><span>Seasonal</span></div>
+      <div class="fx-fg__meta"><h3>Leaf-free yard</h3><p>Fall cleanup + haul-away · Kansas City</p></div>
+    </article>
+    <article class="fx-fg__card" data-fg-card data-category="lawns">
+      <div class="fx-fg__art fx-fg__art--curb"><span>Lawn</span></div>
+      <div class="fx-fg__meta"><h3>Curb appeal refresh</h3><p>Mow + edge + bed detail · Parkville</p></div>
+    </article>
+  </div>
+</section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

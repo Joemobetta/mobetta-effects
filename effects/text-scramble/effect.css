@@ -1,0 +1,118 @@
+.fx-scr,
+.fx-scr *,
+.fx-scr *::before,
+.fx-scr *::after { box-sizing: border-box; }
+
+.fx-scr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(26px, 4.6vw, 54px) clamp(20px, 5vw, 54px);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 58% 52% at 82% 8%, rgba(255, 181, 120, 0.12), transparent 66%),
+    radial-gradient(ellipse 46% 46% at 8% 92%, rgba(155, 216, 255, 0.08), transparent 70%),
+    #06100b;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-scr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(235, 248, 224, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 248, 224, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 46%, #000 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 46%, #000 8%, transparent 72%);
+}
+
+.fx-scr__eyebrow {
+  margin: 0 0 clamp(14px, 2.2vw, 22px);
+  color: #ffb578;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.54rem, 0.8vw, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-scr__title {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 8.2vw, 5.8rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+  cursor: default;
+}
+
+.fx-scr__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.fx-scr__char {
+  display: inline-block;
+  color: #ffb578;
+  transition: color 0.18s ease;
+}
+
+.fx-scr__char.is-locked { color: #f3f6e9; }
+
+.fx-scr__char--accent.is-locked {
+  color: #c7f85a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.98em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.fx-scr__copy {
+  max-width: 40ch;
+  margin: clamp(16px, 2.6vw, 24px) 0 0;
+  color: #a4b3a4;
+  font-size: clamp(0.84rem, 1.2vw, 0.96rem);
+  line-height: 1.6;
+}
+
+.fx-scr__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: clamp(16px, 2.4vw, 24px);
+  padding: 0 16px;
+  border: 1px solid rgba(243, 246, 233, 0.2);
+  border-radius: 999px;
+  background: rgba(243, 246, 233, 0.03);
+  color: #f3f6e9;
+  font: inherit;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.fx-scr__btn span { color: #ffb578; font-size: 0.95rem; }
+.fx-scr__btn:hover { border-color: rgba(199, 248, 90, 0.55); background: rgba(199, 248, 90, 0.08); color: #c7f85a; }
+.fx-scr__btn:focus-visible { outline: 2px solid #c7f85a; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-scr__char { transition: none; }
+  .fx-scr__btn { display: none; }
+}

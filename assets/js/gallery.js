@@ -1,8 +1,9 @@
 /* ==========================================================================
    MoBetta Effects — gallery
-   Renders one card per effect, loads the live demo in an iframe, and builds
-   the copy-paste snippet from each effect's own snippet.html, effect.css and
-   effect.js (with local artwork turned into inline data URIs).
+   Renders the 8 free effect cards (with live iframe previews and copy-paste
+   snippet builders) and the 29 premium preview cards. Free snippet builds use
+   each effect's own snippet.html, effect.css and effect.js, with local artwork
+   turned into inline data URIs. Premium cards link to full demos and contact.
    ========================================================================== */
 
 (function () {
@@ -10,68 +11,303 @@
 
   var EFFECTS = [
     {
-      slug: 'scroll-words',
-      name: 'Scroll Swap',
-      tags: ['Scroll', 'Hero'],
-      desc: 'Swaps one bold phrase for another, line by line, as the visitor scrolls through a pinned section.',
-      fit: 'Hero, about, service intro',
+      slug: "scroll-words",
+      name: "Scroll Swap",
+      tags: ["Scroll", "Hero"],
+      desc: "Swaps one bold phrase for another, line by line, as the visitor scrolls through a pinned section.",
+      fit: "Hero, about, service intro",
       height: 560
     },
     {
-      slug: 'sticky-story',
-      name: 'Sticky Story',
-      tags: ['Story', 'Scroll'],
-      desc: 'Pins a short story on one side while pictures scroll past and the active step stays in sync.',
-      fit: 'Process, about, seasonal services',
+      slug: "sticky-story",
+      name: "Sticky Story",
+      tags: ["Story", "Scroll"],
+      desc: "Pins a short story on one side while pictures scroll past and the active step stays in sync.",
+      fit: "Process, about, seasonal services",
       height: 580
     },
     {
-      slug: 'before-after-slider',
-      name: 'Before / After Wipe',
-      tags: ['Compare', 'Drag'],
-      desc: 'A draggable split screen that wipes between a before photo and an after photo using clip-path.',
-      fit: 'Gallery, results, service pages',
+      slug: "before-after-slider",
+      name: "Before / After Wipe",
+      tags: ["Compare", "Drag"],
+      desc: "A draggable split screen that wipes between a before photo and an after photo using clip-path.",
+      fit: "Gallery, results, service pages",
       height: 440
     },
     {
-      slug: 'hover-reveal',
-      name: 'Hover Reveal',
-      tags: ['Hover', 'Gallery'],
-      desc: 'A photo card that shows the finished result on hover, keyboard focus, or tap.',
-      fit: 'Project cards, gallery, offers',
+      slug: "hover-reveal",
+      name: "Hover Reveal",
+      tags: ["Hover", "Gallery"],
+      desc: "A photo card that shows the finished result on hover, keyboard focus, or tap.",
+      fit: "Project cards, gallery, offers",
       height: 440
     },
     {
-      slug: 'section-reveal',
-      name: 'Reveal on Scroll',
-      tags: ['Scroll', 'Entrance'],
-      desc: 'Fades and lifts each block into place the first time it enters the screen.',
-      fit: 'Services, features, long pages',
+      slug: "section-reveal",
+      name: "Reveal on Scroll",
+      tags: ["Scroll", "Entrance"],
+      desc: "Fades and lifts each block into place the first time it enters the screen.",
+      fit: "Services, features, long pages",
       height: 480
     },
     {
-      slug: 'number-counter',
-      name: 'Count Up Stats',
-      tags: ['Stats', 'Scroll'],
-      desc: 'Counts each number up from zero when the stats row scrolls into view.',
-      fit: 'Reviews, jobs done, years open',
+      slug: "number-counter",
+      name: "Count Up Stats",
+      tags: ["Stats", "Scroll"],
+      desc: "Counts each number up from zero when the stats row scrolls into view.",
+      fit: "Reviews, jobs done, years open",
       height: 480
     },
     {
-      slug: 'headline-reveal',
-      name: 'Staggered Headline',
-      tags: ['Entrance', 'Hero'],
-      desc: 'Lifts a big headline word by word, with a soft stagger, as soon as the page loads.',
-      fit: 'Homepage hero, landing pages, promos',
+      slug: "headline-reveal",
+      name: "Staggered Headline",
+      tags: ["Entrance", "Hero"],
+      desc: "Lifts a big headline word by word, with a soft stagger, as soon as the page loads.",
+      fit: "Homepage hero, landing pages, promos",
       height: 440
     },
     {
-      slug: 'marquee-ticker',
-      name: 'Service Ticker',
-      tags: ['Motion', 'Band'],
-      desc: 'A bold band of service names that scrolls forever and pauses when someone hovers over it.',
-      fit: 'Between sections, hero footer, service list',
+      slug: "marquee-ticker",
+      name: "Service Ticker",
+      tags: ["Motion", "Band"],
+      desc: "A bold band of service names that scrolls forever and pauses when someone hovers over it.",
+      fit: "Between sections, hero footer, service list",
       height: 440
+    }
+  ];
+
+  var PREMIUM_EFFECTS = [
+    {
+      slug: "kinetic-headline",
+      name: "Kinetic Headline",
+      tags: ["Typography", "Entrance"],
+      desc: "Turns a bold hero headline into a word-by-word 3D flip that lands with a soft stagger.",
+      fit: "Homepage hero, launch banner",
+      height: 400
+    },
+    {
+      slug: "scroll-highlight-text",
+      name: "Scroll Highlight Copy",
+      tags: ["Scroll", "Typography"],
+      desc: "Brightens a paragraph word by word as the visitor scrolls, keeping the eye on the message.",
+      fit: "About, service intro, brand story",
+      height: 460
+    },
+    {
+      slug: "parallax-collage",
+      name: "Parallax Collage",
+      tags: ["Scroll", "Depth"],
+      desc: "Layers tilted photo cards at different speeds for a rich sense of depth as the page scrolls.",
+      fit: "Gallery, featured work, seasonal promos",
+      height: 460
+    },
+    {
+      slug: "aperture-reveal",
+      name: "Aperture Reveal",
+      tags: ["Scroll", "Mask"],
+      desc: "Opens a circular window through the headline as you scroll to reveal the bright hero scene beneath.",
+      fit: "Hero, campaign, new service reveal",
+      height: 480
+    },
+    {
+      slug: "horizontal-story",
+      name: "Horizontal Story",
+      tags: ["Scroll", "Pinned"],
+      desc: "Pins the section and moves three story panels sideways as the visitor keeps scrolling down.",
+      fit: "Process, package tiers, project timeline",
+      height: 460
+    },
+    {
+      slug: "stacked-card-deck",
+      name: "Stacked Card Deck",
+      tags: ["Scroll", "Cards"],
+      desc: "Stacks feature cards on top of each other and scales them back as the next one arrives.",
+      fit: "Services, reasons to choose you, plans",
+      height: 500
+    },
+    {
+      slug: "magnetic-button",
+      name: "Magnetic Button",
+      tags: ["Hover", "Cursor"],
+      desc: "A call-to-action that leans toward the pointer with a springy pull and a crisp shine.",
+      fit: "Hero CTA, booking link, phone button",
+      height: 360
+    },
+    {
+      slug: "spotlight-cards",
+      name: "Spotlight Cards",
+      tags: ["Hover", "Cards"],
+      desc: "Cards that catch a soft spotlight under the pointer and light their border as it moves.",
+      fit: "Services, features, pricing tiers",
+      height: 440
+    },
+    {
+      slug: "tilt-showcase",
+      name: "3D Tilt Showcase",
+      tags: ["3D", "Hover"],
+      desc: "A layered card that tilts in 3D with the pointer, complete with a moving glare and depth.",
+      fit: "Featured offer, membership card, gallery",
+      height: 440
+    },
+    {
+      slug: "cursor-peek",
+      name: "Cursor Image Peek",
+      tags: ["Hover", "Reveal"],
+      desc: "Service links that reveal a floating preview card which follows the pointer or keyboard focus.",
+      fit: "Service list, menu, portfolio index",
+      height: 440
+    },
+    {
+      slug: "text-scramble",
+      name: "Text Scramble",
+      tags: ["Typography", "Hover"],
+      desc: "Scrambles letters like a slot machine, then settles on a sharp headline on view or hover.",
+      fit: "Hero, section title, promo callout",
+      height: 380
+    },
+    {
+      slug: "marquee-velocity",
+      name: "Scroll Velocity Type",
+      tags: ["Motion", "Typography"],
+      desc: "Oversized type bands that speed up, slow down, and tilt with the pace of the scroll.",
+      fit: "Between sections, hero footer, brand statement",
+      height: 420
+    },
+    {
+      slug: "radial-stats",
+      name: "Radial Stats",
+      tags: ["Stats", "Scroll"],
+      desc: "Three progress rings sweep around each number as the row enters view.",
+      fit: "Results, reviews, years in business",
+      height: 400
+    },
+    {
+      slug: "line-hover-list",
+      name: "Line Hover List",
+      tags: ["Hover", "Typography"],
+      desc: "Numbered service rows where lines draw in and labels slide on hover or keyboard focus.",
+      fit: "Services index, process list, menu",
+      height: 460
+    },
+    {
+      slug: "filter-gallery",
+      name: "Filter Gallery",
+      tags: ["UI", "Gallery"],
+      desc: "Animated filter chips sort a grid of project cards with a smooth, accessible reflow.",
+      fit: "Portfolio, menu, before/after gallery",
+      height: 500
+    },
+    {
+      slug: "aurora-mesh",
+      name: "Aurora Mesh",
+      tags: ["Hero", "Background"],
+      desc: "Slow-moving color clouds and fine grain add a rich, living backdrop to any hero.",
+      fit: "Homepage hero, offer section, event page",
+      height: 440
+    },
+    {
+      slug: "glass-dock",
+      name: "Glass Dock",
+      tags: ["UI", "Navigation"],
+      desc: "A floating frosted dock with a sliding active pill and a changing caption for each item.",
+      fit: "Quick links, social bar, product switcher",
+      height: 400
+    },
+    {
+      slug: "sticky-tabs",
+      name: "Scroll Sync Tabs",
+      tags: ["Scroll", "UI"],
+      desc: "A sticky tab bar that keeps pace with the scrolling section and lets visitors jump ahead.",
+      fit: "Services, packages, multi-step explainers",
+      height: 480
+    },
+    {
+      slug: "orbit-badges",
+      name: "Orbit Badges",
+      tags: ["Hero", "Motion"],
+      desc: "Service badges circle a central promise in two slow orbits, pausing on hover or focus.",
+      fit: "Hero, service area, trust builder",
+      height: 460
+    },
+    {
+      slug: "rotating-roles",
+      name: "Rotating Roles",
+      tags: ["Typography", "Motion"],
+      desc: "A vertical word roller that cycles through who you help, with a clean static fallback.",
+      fit: "Hero, service area, taglines",
+      height: 380
+    },
+    {
+      slug: "curtain-reveal",
+      name: "Curtain Reveal",
+      tags: ["Entrance", "Hero"],
+      desc: "Split panels open like a stage curtain on view to reveal the headline and offer below.",
+      fit: "Homepage hero, seasonal promo, launch",
+      height: 440
+    },
+    {
+      slug: "bento-grid",
+      name: "Bento Hover Grid",
+      tags: ["Layout", "Hover"],
+      desc: "A tidy bento grid where the active tile expands and reveals its caption on hover or focus.",
+      fit: "Features, services, pricing highlights",
+      height: 460
+    },
+    {
+      slug: "scroll-zoom-hero",
+      name: "Scroll Zoom Hero",
+      tags: ["Scroll", "Hero"],
+      desc: "A pinned hero where the headline lifts and the visual zooms out as the visitor scrolls.",
+      fit: "Homepage hero, product or service launch",
+      height: 460
+    },
+    {
+      slug: "masked-type",
+      name: "Masked Type",
+      tags: ["Typography", "Hover"],
+      desc: "Huge display type with a color field clipped inside the letters, moving with the pointer.",
+      fit: "Brand statement, hero, event banner",
+      height: 400
+    },
+    {
+      slug: "smooth-accordion",
+      name: "Smooth Accordion",
+      tags: ["UI", "Content"],
+      desc: "A clean FAQ accordion with smooth height motion, crisp icons, and proper keyboard support.",
+      fit: "FAQ, pricing questions, service details",
+      height: 460
+    },
+    {
+      slug: "svg-draw",
+      name: "Scroll SVG Draw",
+      tags: ["Scroll", "SVG"],
+      desc: "An SVG route and star draw themselves in step with the scroll, then finish with a pulse.",
+      fit: "Process map, service area, brand story",
+      height: 440
+    },
+    {
+      slug: "split-hover-panels",
+      name: "Split Hover Panels",
+      tags: ["Hover", "Layout"],
+      desc: "Two bold panels share the screen; the hovered or focused one widens to show its details.",
+      fit: "Residential vs commercial, two offers",
+      height: 440
+    },
+    {
+      slug: "testimonial-flow",
+      name: "Testimonial Flow",
+      tags: ["UI", "Quotes"],
+      desc: "A calm auto-playing quote carousel with dots, arrows, pause on hover, and full keyboard support.",
+      fit: "Reviews, testimonials, case study proof",
+      height: 440
+    },
+    {
+      slug: "cursor-glow-trail",
+      name: "Cursor Glow Trail",
+      tags: ["Cursor", "Motion"],
+      desc: "A soft field of light follows the pointer with glowing particles and a smooth trail.",
+      fit: "Hero, dark sections, premium brand pages",
+      height: 420
     }
   ];
 
@@ -80,6 +316,7 @@
   var ICON_ALERT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v6"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>';
 
   var grid = document.getElementById('effects-grid');
+  var premiumGrid = document.getElementById('premium-grid');
   var toast = document.getElementById('toast');
   var assetCache = new Map();
   var snippetCache = new Map();
@@ -132,6 +369,46 @@
     }).join('');
 
     grid.innerHTML = html;
+  }
+
+  function premiumMailto(effect) {
+    return 'mailto:joseph@joemobetta.com?subject=' + encodeURIComponent('Premium effect: ' + effect.name);
+  }
+
+  function renderPremiumCards() {
+    if (!premiumGrid) return;
+
+    var html = PREMIUM_EFFECTS.map(function (effect, index) {
+      var tagLine = effect.tags.join(' · ');
+
+      return (
+        '<article class="premium-card" id="premium-' + effect.slug + '" aria-labelledby="premium-title-' + effect.slug + '">' +
+          '<div class="premium-card__top">' +
+            '<div class="premium-card__meta">' +
+              '<span class="premium-card__num" aria-hidden="true">P' + pad(index + 1) + '</span>' +
+              '<span class="premium-card__tag">' + tagLine + '</span>' +
+              '<span class="premium-card__badge">Pro</span>' +
+            '</div>' +
+            '<h3 class="premium-card__title" id="premium-title-' + effect.slug + '">' + effect.name + '</h3>' +
+            '<p class="premium-card__desc">' + effect.desc +
+              '<span class="premium-card__fit"><span>Best for</span> ' + effect.fit + '</span>' +
+            '</p>' +
+          '</div>' +
+          '<div class="premium-card__stage" style="--stage-h:' + effect.height + 'px">' +
+            '<iframe src="effects/' + effect.slug + '/demo.html?embed=1" title="Live premium demo of ' + escapeAttribute(effect.name) + '. Interact with it inside this card." loading="lazy"></iframe>' +
+          '</div>' +
+          '<div class="premium-card__foot">' +
+            '<span class="premium-card__lock">Pro preview</span>' +
+            '<div class="premium-card__links">' +
+              '<a class="premium-card__cta" href="' + premiumMailto(effect) + '" aria-label="Ask about the ' + escapeAttribute(effect.name) + ' premium effect">Add to my site <span aria-hidden="true">→</span></a>' +
+              '<a class="demo-link" href="effects/' + effect.slug + '/demo.html" target="_blank" rel="noopener">Full demo <span aria-hidden="true">↗</span></a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    premiumGrid.innerHTML = html;
   }
 
   function showToast(message) {
@@ -327,6 +604,7 @@
 
   function init() {
     renderCards();
+    renderPremiumCards();
 
     if (grid) {
       grid.addEventListener('click', function (event) {
@@ -335,8 +613,9 @@
       });
     }
 
-    if (window.location.hash.indexOf('#effect-') === 0) {
-      var target = document.getElementById(window.location.hash.slice(1));
+    var hash = window.location.hash;
+    if (hash.indexOf('#effect-') === 0 || hash.indexOf('#premium-') === 0) {
+      var target = document.getElementById(hash.slice(1));
       if (target) {
         window.requestAnimationFrame(function () {
           target.scrollIntoView({ block: 'start' });

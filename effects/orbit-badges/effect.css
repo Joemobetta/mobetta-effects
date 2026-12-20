@@ -1,0 +1,185 @@
+.fx-ob,
+.fx-ob *,
+.fx-ob *::before,
+.fx-ob *::after { box-sizing: border-box; }
+
+.fx-ob {
+  --r-outer: clamp(102px, 29vmin, 150px);
+  --r-inner: clamp(64px, 18vmin, 94px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 10px);
+  min-height: 100vh;
+  padding: clamp(20px, 3.6vw, 40px) clamp(18px, 4vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 58% 48% at 82% 8%, rgba(199, 248, 90, 0.11), transparent 66%),
+    radial-gradient(ellipse 44% 44% at 4% 94%, rgba(255, 181, 120, 0.08), transparent 70%),
+    #06100b;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-ob__copy { position: relative; z-index: 2; max-width: 640px; }
+
+.fx-ob__eyebrow {
+  margin: 0 0 clamp(8px, 1.4vw, 13px);
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.52rem, 0.78vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-ob__title {
+  margin: 0;
+  font-size: clamp(1.55rem, 4vw, 3rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.fx-ob__title em {
+  color: #c7f85a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-ob__system {
+  position: relative;
+  width: min(100%, 440px);
+  height: clamp(236px, 47vh, 320px);
+  flex: none;
+}
+
+.fx-ob__ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fx-ob__chip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: clamp(6px, 0.9vw, 8px) clamp(8px, 1.2vw, 12px);
+  border: 1px solid rgba(243, 246, 233, 0.2);
+  border-radius: 999px;
+  background: rgba(13, 29, 21, 0.92);
+  color: #f3f6e9;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.48rem, 0.68vw, 0.58rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  transform:
+    translate(-50%, -50%)
+    rotate(calc(var(--a) + var(--rot, 0deg)))
+    translateY(calc(-1 * var(--r)))
+    rotate(calc(-1 * (var(--a) + var(--rot, 0deg))));
+  will-change: transform;
+}
+
+.fx-ob__chip:nth-child(1) { border-color: rgba(199, 248, 90, 0.42); color: #d8ff91; }
+.fx-ob__chip:nth-child(2) { border-color: rgba(255, 181, 120, 0.38); color: #ffcf9e; }
+.fx-ob__chip:nth-child(3) { border-color: rgba(155, 216, 255, 0.36); color: #bfe8ff; }
+.fx-ob__chip:nth-child(4) { border-color: rgba(243, 246, 233, 0.24); }
+.fx-ob__chip:nth-child(5) { border-color: rgba(199, 248, 90, 0.28); }
+
+.fx-ob__chip--small {
+  padding: 5px 9px;
+  border-color: rgba(243, 246, 233, 0.18);
+  background: #0e2319;
+  color: #b9cbb9;
+  font-size: clamp(0.44rem, 0.62vw, 0.52rem);
+}
+
+.fx-ob__ring--inner .fx-ob__chip:nth-child(1) { border-color: rgba(243, 246, 233, 0.18); color: #d8ff91; }
+.fx-ob__ring--inner .fx-ob__chip:nth-child(2) { border-color: rgba(243, 246, 233, 0.18); color: #ffcf9e; }
+.fx-ob__ring--inner .fx-ob__chip:nth-child(3) { border-color: rgba(243, 246, 233, 0.18); color: #bfe8ff; }
+
+.fx-ob__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(106px, 29vmin, 148px);
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.46), transparent 34%),
+    linear-gradient(145deg, #d8ff91 0%, #b9ef4b 48%, #83bd30 100%);
+  color: #07120b;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42), 0 0 0 9px rgba(199, 248, 90, 0.1);
+  transform: translate(-50%, -50%);
+}
+
+.fx-ob__core::before,
+.fx-ob__core::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid rgba(199, 248, 90, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fx-ob__core::after { inset: -27px; border-color: rgba(199, 248, 90, 0.09); }
+
+.fx-ob__core-kicker {
+  margin-bottom: 3px;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.44rem, 0.62vw, 0.52rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.fx-ob__core strong {
+  font-size: clamp(0.68rem, 1.15vw, 0.86rem);
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.fx-ob__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .fx-ob { padding-inline: 14px; }
+  .fx-ob__title { font-size: clamp(1.45rem, 6.8vw, 2.05rem); }
+  .fx-ob__system { height: clamp(224px, 46vh, 270px); }
+  .fx-ob__chip--small { padding: 4px 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ob__chip { will-change: auto; }
+}

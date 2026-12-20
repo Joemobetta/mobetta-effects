@@ -78,6 +78,33 @@ body.fx-demo {
   font-weight: 700;
 }
 
+/* Embedded gallery previews: hide the scrollbar track, keep the scrolling. */
+html.is-embed {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.is-embed::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.fx-demo__pro {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 181, 120, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 181, 120, 0.12);
+  color: #ffb578;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  vertical-align: 1px;
+}
+
 /* Embedded in a gallery card: no demo bar, fill the iframe. */
 html.is-embed .fx-demo__bar {
   display: none;

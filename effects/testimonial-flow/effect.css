@@ -1,0 +1,220 @@
+.fx-tf,
+.fx-tf *,
+.fx-tf *::before,
+.fx-tf *::after { box-sizing: border-box; }
+
+.fx-tf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(22px, 4vw, 46px) clamp(18px, 4.5vw, 52px);
+  background:
+    radial-gradient(ellipse 56% 38% at 86% 2%, rgba(199, 248, 90, 0.1), transparent 66%),
+    radial-gradient(ellipse 40% 38% at 4% 96%, rgba(255, 181, 120, 0.07), transparent 70%),
+    #06100b;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-tf__head {
+  max-width: 760px;
+  margin: 0 auto clamp(14px, 2.2vw, 20px);
+}
+
+.fx-tf__eyebrow {
+  margin: 0 0 clamp(8px, 1.3vw, 12px);
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.54rem, 0.8vw, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-tf__title {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.1vw, 3.2rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.fx-tf__title em {
+  color: #c7f85a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-tf__stage {
+  max-width: 760px;
+  width: 100%;
+  outline: none;
+}
+
+.fx-tf__stage:focus-visible .fx-tf__viewport {
+  outline: 2px solid #c7f85a;
+  outline-offset: 3px;
+}
+
+.fx-tf__viewport {
+  overflow: hidden;
+  border-radius: clamp(18px, 2.6vw, 24px);
+}
+
+.fx-tf__track {
+  display: flex;
+  transition: transform 0.56s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.fx-tf__slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(208px, 32vh, 244px);
+  margin: 0;
+  padding: clamp(18px, 2.8vw, 32px) clamp(18px, 3vw, 34px);
+  border: 1px solid rgba(243, 246, 233, 0.13);
+  border-radius: clamp(18px, 2.6vw, 24px);
+  background:
+    radial-gradient(ellipse 70% 70% at 82% 0%, rgba(199, 248, 90, 0.09), transparent 62%),
+    linear-gradient(165deg, #10231a 0%, #091710 100%);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  opacity: 0.36;
+  transform: scale(0.97);
+  transition: opacity 0.4s ease, transform 0.45s ease;
+}
+
+.fx-tf__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fx-tf__stars {
+  margin-bottom: clamp(7px, 1.2vw, 11px);
+  color: #ffb578;
+  font-size: clamp(0.66rem, 0.96vw, 0.8rem);
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.fx-tf__slide blockquote {
+  max-width: 42ch;
+  margin: 0 0 clamp(11px, 1.8vw, 16px);
+  color: #f3f6e9;
+  font-size: clamp(0.92rem, 1.55vw, 1.22rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.fx-tf__slide figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.fx-tf__slide figcaption strong {
+  font-size: clamp(0.76rem, 1vw, 0.86rem);
+  font-weight: 800;
+}
+
+.fx-tf__slide figcaption span {
+  color: #8fa192;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.48rem, 0.7vw, 0.56rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fx-tf__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(12px, 1.8vw, 16px);
+}
+
+.fx-tf__arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(243, 246, 233, 0.2);
+  border-radius: 50%;
+  background: rgba(243, 246, 233, 0.03);
+  color: #f3f6e9;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.fx-tf__arrow:hover {
+  border-color: rgba(199, 248, 90, 0.6);
+  background: rgba(199, 248, 90, 0.08);
+  color: #c7f85a;
+  transform: translateY(-1px);
+}
+
+.fx-tf__arrow:focus-visible,
+.fx-tf__dot:focus-visible { outline: 2px solid #c7f85a; outline-offset: 3px; }
+
+.fx-tf__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fx-tf__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(243, 246, 233, 0.24);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.fx-tf__dot.is-active {
+  width: 22px;
+  background: #c7f85a;
+}
+
+.fx-tf__hint {
+  margin: clamp(12px, 1.8vw, 16px) 0 0;
+  color: #7b8f81;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.48rem, 0.7vw, 0.56rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .fx-tf__slide { min-height: 230px; padding: 16px 14px; }
+  .fx-tf__slide blockquote { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-tf__track,
+  .fx-tf__slide,
+  .fx-tf__arrow,
+  .fx-tf__dot { transition: none; }
+}

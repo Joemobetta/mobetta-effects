@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll Sync Tabs — premium demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Scroll Sync Tabs: A sticky tab bar that keeps pace with the scrolling section and lets visitors jump ahead.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/sticky-tabs/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Scroll Sync Tabs — premium demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Scroll Sync Tabs: A sticky tab bar that keeps pace with the scrolling section and lets visitors jump ahead.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/sticky-tabs/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#premium"><span aria-hidden="true">←</span> All premium effects</a>
+    <p class="fx-demo__label">MoBetta <span class="fx-demo__pro">Premium</span> <span aria-hidden="true">/</span> <strong>Scroll Sync Tabs</strong></p>
+  </header>
+
+  <main>
+<section class="fx-st" data-fx-st aria-label="Scroll sync tabs demo">
+  <div class="fx-st__bar-wrap">
+    <div class="fx-st__bar" role="tablist" aria-label="Service steps">
+      <span class="fx-st__indicator" data-st-indicator aria-hidden="true"></span>
+      <button class="fx-st__tab is-active" type="button" role="tab" id="fx-st-tab-1" aria-selected="true" aria-controls="fx-st-panel-1" data-st-target="fx-st-panel-1">01 · Mow</button>
+      <button class="fx-st__tab" type="button" role="tab" id="fx-st-tab-2" aria-selected="false" aria-controls="fx-st-panel-2" data-st-target="fx-st-panel-2" tabindex="-1">02 · Edge</button>
+      <button class="fx-st__tab" type="button" role="tab" id="fx-st-tab-3" aria-selected="false" aria-controls="fx-st-panel-3" data-st-target="fx-st-panel-3" tabindex="-1">03 · Blow</button>
+    </div>
+  </div>
+
+  <div class="fx-st__panels">
+    <article class="fx-st__panel fx-st__panel--one" id="fx-st-panel-1" role="tabpanel" aria-labelledby="fx-st-tab-1" tabindex="0">
+      <p class="fx-st__num">01</p>
+      <h2>Mow with a plan.</h2>
+      <p>Clean stripes, sharp turns, and a cut height that keeps the lawn healthy through the season.</p>
+    </article>
+    <article class="fx-st__panel fx-st__panel--two" id="fx-st-panel-2" role="tabpanel" aria-labelledby="fx-st-tab-2" tabindex="0">
+      <p class="fx-st__num">02</p>
+      <h2>Edge like it matters.</h2>
+      <p>Crisp lines along walks, drives, and beds. It is the small detail people notice first.</p>
+    </article>
+    <article class="fx-st__panel fx-st__panel--three" id="fx-st-panel-3" role="tabpanel" aria-labelledby="fx-st-tab-3" tabindex="0">
+      <p class="fx-st__num">03</p>
+      <h2>Blow the slate clean.</h2>
+      <p>Every walkway, porch, and gutter line is cleared before we call the job done.</p>
+    </article>
+  </div>
+</section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

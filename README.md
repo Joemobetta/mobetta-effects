@@ -1,8 +1,8 @@
 # MoBetta Effects
 
-A small, free special effects library for small business websites, made by [Joegetta MoBetta LLC](https://joemobetta.com) in Gladstone, Missouri.
+A free and premium special effects library for small business websites, made by [Joegetta MoBetta LLC](https://joemobetta.com) in Gladstone, Missouri.
 
-Open the gallery, try an effect live, press **Copy code**, and paste one block of HTML, CSS, and vanilla JavaScript into any page. No frameworks, no build step, no external files to upload.
+The gallery includes **8 free copy-paste effects** and **29 premium effects** with live demos, plus **website development and personal web design** for business owners. Open the gallery, try any effect live, press **Copy code** on a free effect, and paste one block of HTML, CSS, and vanilla JavaScript into any page. No frameworks or build step. Premium effects are set up personally by Joe.
 
 ---
 
@@ -28,34 +28,46 @@ npx serve .
 
 ```text
 .
-├── index.html                  # Gallery: live cards, copy buttons, how-it-works
+├── index.html                  # Landing page: 8 free cards, 29 premium previews, services, FAQ
 ├── README.md
+├── robots.txt                  # Crawler rules + sitemap URL
+├── sitemap.xml                 # Homepage + 37 demo URLs (clean /effects/<slug>/demo)
 ├── wrangler.toml               # Cloudflare Pages config: repo root, no build step
 ├── assets/
 │   ├── favicon.svg
-│   ├── css/gallery.css         # Gallery styles only
+│   ├── og-image.png            # 1200x630 social share image
+│   ├── css/gallery.css         # Base gallery, header, hero, free cards, how-it-works
+│   ├── css/sections.css        # Premium banner/cards, services, FAQ, footer contact
 │   ├── css/demo.css            # Shared shell for full-page demos (not copied)
-│   └── js/gallery.js           # Effect list, card renderer, snippet builder, copy logic
+│   └── js/gallery.js           # FREE + PREMIUM metadata, premium previews, copy logic
 └── effects/
-    ├── _template/              # Copy this folder to start a new effect
-    ├── scroll-words/           # 01 Scroll Swap
-    │   ├── demo.html           # Full-page test page (also used in the live card)
+    ├── _template/              # Copy this folder to start a new free effect
+    ├── scroll-words/           # 01 Scroll Swap (free)
+    │   ├── demo.html           # Full-page demo (also used in the live card)
     │   ├── snippet.html        # Only the markup that gets copied
     │   ├── effect.css          # Effect styles (scoped to .fx-sw)
     │   ├── effect.js           # Effect behavior (vanilla JS)
     │   └── assets/             # Optional local artwork (inlined when copied)
-    ├── sticky-story/           # 02 Sticky Story
-    ├── before-after-slider/    # 03 Before / After Wipe
-    ├── hover-reveal/           # 04 Hover Reveal
-    ├── section-reveal/         # 05 Reveal on Scroll
-    ├── number-counter/         # 06 Count Up Stats
-    ├── headline-reveal/        # 07 Staggered Headline
-    └── marquee-ticker/         # 08 Service Ticker
+    ├── sticky-story/
+    ├── before-after-slider/
+    ├── hover-reveal/
+    ├── section-reveal/
+    ├── number-counter/
+    ├── headline-reveal/
+    ├── marquee-ticker/
+    ├── kinetic-headline/       # P01 Kinetic Headline (premium)
+    ├── scroll-highlight-text/  # P02 Scroll Highlight Copy (premium)
+    ├── ...                     # P03–P29 premium folders: same 4-file layout
+    └── cursor-glow-trail/      # P29 Cursor Glow Trail (premium)
 ```
+
+Every effect folder (free and premium) contains `demo.html`, `snippet.html`, `effect.css`, and `effect.js`, and `demo.html?embed=1` is the page loaded inside the gallery cards. Only the 8 free effects are wired to the **Copy code** builder. Premium effects are preview-only on this site; ask Joe about the premium pack or a website project to add them.
 
 ---
 
-## The effects
+## Free effects (8 copy-paste)
+
+These are the free effects on the page. Each card has a live preview, a copyable snippet, and a full demo.
 
 | # | Effect | Folder | What it does | Best for |
 |---|--------|--------|--------------|----------|
@@ -80,9 +92,71 @@ The live cards in the gallery load the same `demo.html?embed=1` page in an ifram
 
 ---
 
+## Premium effects (29)
+
+The premium library sits in the `#premium` section of `index.html`. Each card has a live iframe preview (`effects/<slug>/demo.html?embed=1`), a short description, a **Pro** badge, an **Add to my site** email link (`joseph@joemobetta.com` with the effect name in the subject), and a **Full demo** link. The cards do not use the free **Copy code** builder.
+
+Premium effects are offered through Joegetta MoBetta: ask about the premium pack or let Joe add them to a new or existing website. See `#services` on the homepage for website development and personal web design.
+
+| # | Premium effect | Folder | What it does | Best for |
+|---|----------------|--------|--------------|----------|
+| P01 | **Kinetic Headline** | `kinetic-headline` | Turns a bold hero headline into a word-by-word 3D flip that lands with a soft stagger. | Homepage hero, launch banner |
+| P02 | **Scroll Highlight Copy** | `scroll-highlight-text` | Brightens a paragraph word by word as the visitor scrolls, keeping the eye on the message. | About, service intro, brand story |
+| P03 | **Parallax Collage** | `parallax-collage` | Layers tilted photo cards at different speeds for a rich sense of depth as the page scrolls. | Gallery, featured work, seasonal promos |
+| P04 | **Aperture Reveal** | `aperture-reveal` | Opens a circular window through the headline as you scroll to reveal the bright hero scene beneath. | Hero, campaign, new service reveal |
+| P05 | **Horizontal Story** | `horizontal-story` | Pins the section and moves three story panels sideways as the visitor keeps scrolling down. | Process, package tiers, project timeline |
+| P06 | **Stacked Card Deck** | `stacked-card-deck` | Stacks feature cards on top of each other and scales them back as the next one arrives. | Services, reasons to choose you, plans |
+| P07 | **Magnetic Button** | `magnetic-button` | A call-to-action that leans toward the pointer with a springy pull and a crisp shine. | Hero CTA, booking link, phone button |
+| P08 | **Spotlight Cards** | `spotlight-cards` | Cards that catch a soft spotlight under the pointer and light their border as it moves. | Services, features, pricing tiers |
+| P09 | **3D Tilt Showcase** | `tilt-showcase` | A layered card that tilts in 3D with the pointer, complete with a moving glare and depth. | Featured offer, membership card, gallery |
+| P10 | **Cursor Image Peek** | `cursor-peek` | Service links that reveal a floating preview card which follows the pointer or keyboard focus. | Service list, menu, portfolio index |
+| P11 | **Text Scramble** | `text-scramble` | Scrambles letters like a slot machine, then settles on a sharp headline on view or hover. | Hero, section title, promo callout |
+| P12 | **Scroll Velocity Type** | `marquee-velocity` | Oversized type bands that speed up, slow down, and tilt with the pace of the scroll. | Between sections, hero footer, brand statement |
+| P13 | **Radial Stats** | `radial-stats` | Three progress rings sweep around each number as the row enters view. | Results, reviews, years in business |
+| P14 | **Line Hover List** | `line-hover-list` | Numbered service rows where lines draw in and labels slide on hover or keyboard focus. | Services index, process list, menu |
+| P15 | **Filter Gallery** | `filter-gallery` | Animated filter chips sort a grid of project cards with a smooth, accessible reflow. | Portfolio, menu, before/after gallery |
+| P16 | **Aurora Mesh** | `aurora-mesh` | Slow-moving color clouds and fine grain add a rich, living backdrop to any hero. | Homepage hero, offer section, event page |
+| P17 | **Glass Dock** | `glass-dock` | A floating frosted dock with a sliding active pill and a changing caption for each item. | Quick links, social bar, product switcher |
+| P18 | **Scroll Sync Tabs** | `sticky-tabs` | A sticky tab bar that keeps pace with the scrolling section and lets visitors jump ahead. | Services, packages, multi-step explainers |
+| P19 | **Orbit Badges** | `orbit-badges` | Service badges circle a central promise in two slow orbits, pausing on hover or focus. | Hero, service area, trust builder |
+| P20 | **Rotating Roles** | `rotating-roles` | A vertical word roller that cycles through who you help, with a clean static fallback. | Hero, service area, taglines |
+| P21 | **Curtain Reveal** | `curtain-reveal` | Split panels open like a stage curtain on view to reveal the headline and offer below. | Homepage hero, seasonal promo, launch |
+| P22 | **Bento Hover Grid** | `bento-grid` | A tidy bento grid where the active tile expands and reveals its caption on hover or focus. | Features, services, pricing highlights |
+| P23 | **Scroll Zoom Hero** | `scroll-zoom-hero` | A pinned hero where the headline lifts and the visual zooms out as the visitor scrolls. | Homepage hero, product or service launch |
+| P24 | **Masked Type** | `masked-type` | Huge display type with a color field clipped inside the letters, moving with the pointer. | Brand statement, hero, event banner |
+| P25 | **Smooth Accordion** | `smooth-accordion` | A clean FAQ accordion with smooth height motion, crisp icons, and proper keyboard support. | FAQ, pricing questions, service details |
+| P26 | **Scroll SVG Draw** | `svg-draw` | An SVG route and star draw themselves in step with the scroll, then finish with a pulse. | Process map, service area, brand story |
+| P27 | **Split Hover Panels** | `split-hover-panels` | Two bold panels share the screen; the hovered or focused one widens to show its details. | Residential vs commercial, two offers |
+| P28 | **Testimonial Flow** | `testimonial-flow` | A calm auto-playing quote carousel with dots, arrows, pause on hover, and full keyboard support. | Reviews, testimonials, case study proof |
+| P29 | **Cursor Glow Trail** | `cursor-glow-trail` | A soft field of light follows the pointer with glowing particles and a smooth trail. | Hero, dark sections, premium brand pages |
+
+---
+
+## Website development and personal web design
+
+The homepage also offers hands-on website help for business owners through Joegetta MoBetta LLC in Gladstone, Missouri (Kansas City metro).
+
+- **Website Development** — a complete business site built around your services and service area: fast, mobile-first pages, clear calls to action, local SEO basics, and optional premium effects.
+- **Personal Web Designer** — a direct design partner for ongoing updates: new pages, seasonal offers, service updates, fresh visuals, and premium motion.
+- **Premium Effects & Motion** — all 29 premium effects tuned to your brand colors, copy, and timing, with reduced-motion support.
+
+No prices or delivery terms are listed on the site. Visitors are sent to Joe for scope, pricing, and timing.
+
+| Contact | Details |
+|---------|---------|
+| Email | [joseph@joemobetta.com](mailto:joseph@joemobetta.com) |
+| Phone / text | [816-955-1803](tel:+18169551803) |
+| Website | [joemobetta.com](https://joemobetta.com) |
+| Services | [joemobetta.com/services](https://joemobetta.com/services) |
+| Request page | [joemobetta.com/request](https://joemobetta.com/request) |
+
+---
+
 ## Use one effect on an existing page
 
-1. Open the gallery and find the effect you want.
+This copy-paste workflow is for the 8 free effects. For premium effects, email Joe or start from the **Add to my site** / **Get a website** links on the homepage.
+
+1. Open the gallery and find a free effect you want.
 2. Press **Copy code**.
 3. Paste the whole block into your page's HTML where the effect should appear. The block contains:
    - the markup (a `<div>` or `<section>`),
@@ -198,7 +272,7 @@ Use a short lowercase slug with hyphens, for example `my-effect`.
 
 ### 4. Add one entry to the gallery
 
-Open `assets/js/gallery.js` and add an object to the `EFFECTS` array:
+Open `assets/js/gallery.js` and add an object to the `EFFECTS` array (free effects):
 
 ```js
 {
@@ -211,14 +285,21 @@ Open `assets/js/gallery.js` and add an object to the `EFFECTS` array:
 }
 ```
 
-The array order is the order on the page. The gallery renders the card, loads `effects/my-effect/demo.html?embed=1` in the live preview, and builds the copyable snippet from `snippet.html` + `effect.css` + `effect.js` + any referenced `assets/…` files. No other JavaScript changes are needed.
+The array order is the order on the page. The gallery renders the card, loads `effects/my-effect/demo.html?embed=1` in the live preview, and builds the copyable snippet from `snippet.html` + `effect.css` + `effect.js` + any referenced `assets/…` files. No other JavaScript changes are needed for a free effect.
 
-Then update these places by hand so the docs stay honest:
+### 5. Premium effects are preview-only cards
 
-- `index.html`: the `<noscript>` list of demo links, the hero lede and stats ("Eight polished effects", "Effects 08"), and the "How it works" copy if it mentions a count.
-- `README.md`: the effects table and the accessibility table.
+Premium metadata lives in the `PREMIUM_EFFECTS` array in `assets/js/gallery.js` and uses the same object shape (`slug`, `name`, `tags`, `desc`, `fit`, `height`). `renderPremiumCards()` draws a preview card with the live iframe, a **Pro** badge, an email CTA, and a full-demo link. Premium cards are intentionally not connected to the **Copy code** builder.
 
-### 5. Check before you ship
+When you add or change an effect (free or premium), update these places by hand so the docs, SEO, and counts stay honest:
+
+- `index.html`: the `<noscript>` demo links (free and premium), hero stats (`37` / `08` / `29`), section counts, FAQ answers, and the JSON-LD `ItemList` items.
+- `sitemap.xml`: add or remove the clean demo URL (`https://mobetta-effects.pages.dev/effects/<slug>/demo`) and update `<lastmod>`.
+- `README.md`: the free or premium table and the accessibility notes.
+
+Free demo pages carry a canonical URL and social meta tags; premium demo pages already have them from the effect writer.
+
+### 6. Check before you ship
 
 - Open `index.html` through a local server. The new card should show the live demo.
 - Press **Copy code**, paste the block into a blank `.html` file, and open it in a browser. It should work on its own.
@@ -238,6 +319,22 @@ Then update these places by hand so the docs stay honest:
 4. Copies the text to the clipboard, with a fallback for older browsers. The button label and the status toast confirm success or show an error.
 
 The generated text is cached in memory for that page view, so pressing Copy again is instant.
+
+---
+
+## SEO and sharing
+
+The landing page and demos include:
+
+- **Unique titles and descriptions** for the homepage, free demos, and premium demos.
+- **Canonical URLs** using clean `/effects/<slug>/demo` paths (Cloudflare Pages redirects `.html` demo URLs to the clean form).
+- **Open Graph and Twitter cards** with `assets/og-image.png` (1200x630).
+- **JSON-LD structured data** on the homepage: `Organization` (contact, location, services, sameAs), `WebSite`, `WebPage`, `ItemList` for the 29 premium effects, `ItemList` for the 8 free effects, `ItemList` of 3 `Service` entries, and `FAQPage` that matches the visible FAQ.
+- **`robots.txt`** and **`sitemap.xml`** with the homepage plus all 37 demo URLs.
+- **Crawlable fallback content**: the visible FAQ, service descriptions, and `<noscript>` lists of every demo link.
+- **One `h1`**, logical `h2`/`h3` headings, descriptive link text, `mailto:` and `tel:` contact links, and lazy-loaded demo iframes.
+
+When you change copy, effect counts, or demo slugs, update the homepage JSON-LD, `<noscript>` lists, and `sitemap.xml` at the same time. Validate the JSON-LD after edits.
 
 ---
 
@@ -261,17 +358,19 @@ compatibility_date = "2026-12-18"
 
 ### Option B: Wrangler CLI
 
-With Wrangler installed and logged in to Cloudflare, deploy the root folder directly:
+The production site is live at **[https://mobetta-effects.pages.dev](https://mobetta-effects.pages.dev)** on Cloudflare Pages project `mobetta-effects`.
+
+With Wrangler installed and logged in to Cloudflare, deploy the root folder directly from the project folder:
 
 ```bash
-npx wrangler pages deploy
+CI=1 npx wrangler pages deploy --branch main
 ```
 
-`wrangler.toml` supplies the project name (`mobetta-effects`) and the output directory (`.`), so no build step or folder arguments are needed.
+`wrangler.toml` supplies the project name (`mobetta-effects`) and the output directory (`.`), so no build step or folder arguments are needed. `--branch main` publishes to production. Do not deploy temporary folders such as `.build`, `.wrangler`, or `.git`.
 
 ### Option C: direct upload
 
-In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `assets/`, and `effects/`. Do not upload `README.md`, `wrangler.toml`, or hidden `.git` files unless you want them public.
+In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `assets/`, `effects/`, `robots.txt`, and `sitemap.xml`. Do not upload `.build`, `.wrangler`, or hidden `.git` files.
 
 The site needs no environment variables, no functions, and no server.
 
@@ -279,4 +378,4 @@ The site needs no environment variables, no functions, and no server.
 
 ## License and use
 
-Free to use, copy, and change for your own business or your clients' sites. Artwork is original SVG made for this library. Check that any photo or text you swap in is yours or properly licensed.
+The 8 free effects are free to use, copy, and change for your own business or your clients' sites. The 29 premium effects are preview-only on this site and are set up through Joegetta MoBetta; email [joseph@joemobetta.com](mailto:joseph@joemobetta.com) about the premium pack or a website project. Artwork is original SVG made for this library. Check that any photo or text you swap in is yours or properly licensed.

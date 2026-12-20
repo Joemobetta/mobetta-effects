@@ -1,0 +1,196 @@
+.fx-spc,
+.fx-spc *,
+.fx-spc *::before,
+.fx-spc *::after { box-sizing: border-box; }
+
+.fx-spc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(22px, 4vw, 46px) clamp(18px, 4.5vw, 52px);
+  background:
+    radial-gradient(ellipse 56% 40% at 84% 4%, rgba(199, 248, 90, 0.1), transparent 66%),
+    #06100b;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-spc__head {
+  max-width: 740px;
+  margin: 0 auto clamp(18px, 2.6vw, 28px);
+  text-align: center;
+}
+
+.fx-spc__eyebrow {
+  margin: 0 0 clamp(9px, 1.4vw, 14px);
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.54rem, 0.8vw, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-spc__title {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.2vw, 3.25rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 0.99;
+}
+
+.fx-spc__title em {
+  color: #c7f85a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-spc__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: clamp(10px, 1.5vw, 16px);
+  max-width: 1040px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.fx-spc__card {
+  --x: 50%;
+  --y: 40%;
+  --spot: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(166px, 24vh, 226px);
+  padding: clamp(15px, 2vw, 22px);
+  overflow: hidden;
+  border: 1px solid rgba(243, 246, 233, 0.13);
+  border-radius: clamp(16px, 2.2vw, 22px);
+  background: linear-gradient(170deg, #10231a 0%, #091710 100%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(199, 248, 90, calc(var(--spot) * 0.34));
+  transform: translateY(calc(var(--spot) * -3px));
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+  cursor: default;
+}
+
+.fx-spc__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 190px at var(--x) var(--y), rgba(199, 248, 90, 0.2), transparent 72%);
+  opacity: var(--spot);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.fx-spc__card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(199, 248, 90, 0.72), transparent);
+  opacity: var(--spot);
+  pointer-events: none;
+}
+
+.fx-spc__card:hover,
+.fx-spc__card:focus-visible {
+  border-color: rgba(199, 248, 90, 0.34);
+}
+
+.fx-spc__card:focus-visible {
+  outline: 2px solid #c7f85a;
+  outline-offset: 3px;
+  --x: 50%;
+  --y: 28%;
+  --spot: 1;
+}
+
+.fx-spc__card > * { position: relative; z-index: 1; }
+
+.fx-spc__icon {
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin-bottom: auto;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.fx-spc__icon--one { background: linear-gradient(135deg, #d8ff91, #7fbe33); }
+.fx-spc__icon--two { background: linear-gradient(135deg, #ffd1a6, #f08a52); }
+.fx-spc__icon--three { background: linear-gradient(135deg, #c7ebff, #5db3e2); }
+
+.fx-spc__num {
+  position: absolute;
+  top: clamp(13px, 1.8vw, 19px);
+  right: clamp(13px, 1.8vw, 19px);
+  margin: 0;
+  color: #7b8f81;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.fx-spc__card h3 {
+  margin: clamp(18px, 2.6vw, 26px) 0 7px;
+  font-size: clamp(1.05rem, 1.65vw, 1.32rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.fx-spc__card p:not(.fx-spc__num) {
+  margin: 0;
+  color: #9fb0a1;
+  font-size: clamp(0.76rem, 0.95vw, 0.85rem);
+  line-height: 1.5;
+}
+
+.fx-spc__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: clamp(12px, 1.8vw, 18px);
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.fx-spc__more span { transition: transform 0.25s ease; }
+.fx-spc__card:hover .fx-spc__more span { transform: translateX(4px); }
+
+.fx-spc__hint {
+  margin: clamp(14px, 2vw, 20px) 0 0;
+  color: #7b8f81;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.52rem, 0.74vw, 0.6rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .fx-spc__card { min-height: 150px; padding: 14px; }
+  .fx-spc__icon { width: 30px; height: 30px; border-radius: 9px; }
+  .fx-spc__card h3 { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-spc__card { transform: none; transition: none; }
+  .fx-spc__more span { transition: none; }
+}

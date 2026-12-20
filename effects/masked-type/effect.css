@@ -1,0 +1,114 @@
+.fx-mt,
+.fx-mt *,
+.fx-mt *::before,
+.fx-mt *::after { box-sizing: border-box; }
+
+.fx-mt {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4.5vw, 52px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #050d09;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-mt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 54% 48% at 20% 18%, rgba(199, 248, 90, 0.11), transparent 66%),
+    radial-gradient(ellipse 48% 46% at 82% 82%, rgba(255, 181, 120, 0.1), transparent 68%),
+    radial-gradient(ellipse 40% 40% at 60% 30%, rgba(155, 216, 255, 0.07), transparent 70%),
+    #050d09;
+}
+
+.fx-mt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(235, 248, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 248, 224, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 8%, transparent 72%);
+}
+
+.fx-mt__kicker {
+  margin: 0 0 clamp(8px, 1.6vw, 14px);
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.54rem, 0.8vw, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-mt__title {
+  margin: 0;
+  padding: 0 0 0.08em;
+  color: transparent;
+  font-size: clamp(4.2rem, 19vw, 12rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+  background-image: linear-gradient(115deg, #d8ff91 0%, #c7f85a 22%, #ffb578 48%, #9bd8ff 74%, #d8ff91 100%);
+  background-size: 260% 260%;
+  background-position: calc(50% + var(--mx) * 38%) calc(50% + var(--my) * 38%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 20px 46px rgba(199, 248, 90, 0.14));
+  transition: background-position 0.28s ease-out;
+  user-select: none;
+}
+
+.fx-mt__sub {
+  margin: clamp(14px, 2vw, 20px) 0 0;
+  color: #d9e6d5;
+  font-size: clamp(0.88rem, 1.4vw, 1.06rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+.fx-mt__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: clamp(16px, 2.6vw, 26px);
+  padding-top: clamp(12px, 1.8vw, 16px);
+  border-top: 1px solid rgba(243, 246, 233, 0.14);
+  color: #7b8f81;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.5rem, 0.72vw, 0.58rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 520px) {
+  .fx-mt__title { font-size: clamp(3.7rem, 21vw, 7rem); }
+  .fx-mt__sub { max-width: 28ch; font-size: 0.84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-mt__title { transition: none; }
+}

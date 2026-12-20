@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Dock — premium demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Glass Dock: A floating frosted dock with a sliding active pill and a changing caption for each item.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/glass-dock/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Glass Dock — premium demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Glass Dock: A floating frosted dock with a sliding active pill and a changing caption for each item.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/glass-dock/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#premium"><span aria-hidden="true">←</span> All premium effects</a>
+    <p class="fx-demo__label">MoBetta <span class="fx-demo__pro">Premium</span> <span aria-hidden="true">/</span> <strong>Glass Dock</strong></p>
+  </header>
+
+  <main>
+<section class="fx-gd" data-fx-gd aria-label="Glass dock demo">
+  <div class="fx-gd__bg" aria-hidden="true"></div>
+  <div class="fx-gd__content">
+    <p class="fx-gd__eyebrow">Floating glass dock</p>
+    <h2 class="fx-gd__title">Keep the <em>good stuff</em> close.</h2>
+
+    <div class="fx-gd__screen" data-gd-screen>
+      <p class="fx-gd__screen-label" data-gd-label>01 · Lawn care</p>
+      <p class="fx-gd__screen-title" data-gd-title>Lawn care, handled.</p>
+      <p class="fx-gd__screen-copy" data-gd-copy>Weekly mows, crisp edges, and a yard that looks cared for all season.</p>
+    </div>
+
+    <div class="fx-gd__dock" role="group" aria-label="Choose a service">
+      <span class="fx-gd__pill" data-gd-pill aria-hidden="true"></span>
+      <button class="fx-gd__item is-active" type="button" data-gd-item aria-pressed="true" data-label="01 · Lawn care" data-title="Lawn care, handled." data-copy="Weekly mows, crisp edges, and a yard that looks cared for all season.">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c1-6 4-10 10-12M8 19c1-4 3-6 6-8M4 19h16"/></svg>
+        <span>Lawn</span>
+      </button>
+      <button class="fx-gd__item" type="button" data-gd-item aria-pressed="false" data-label="02 · Gutters" data-title="Gutters that flow." data-copy="Clear gutters and bright windows so the whole house looks sharper from the street.">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v4H4zM7 11v7M12 11v7M17 11v5"/></svg>
+        <span>Gutters</span>
+      </button>
+      <button class="fx-gd__item" type="button" data-gd-item aria-pressed="false" data-label="03 · Pressure wash" data-title="Wash away the winter." data-copy="Driveways, patios, and siding cleaned up with a steady, even finish.">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+        <span>Wash</span>
+      </button>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>

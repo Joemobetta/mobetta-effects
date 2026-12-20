@@ -1,0 +1,173 @@
+.fx-svg,
+.fx-svg *,
+.fx-svg *::before,
+.fx-svg *::after { box-sizing: border-box; }
+
+.fx-svg {
+  position: relative;
+  min-height: 215vh;
+  background: #06100b;
+  color: #f3f6e9;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-svg__sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 46px);
+  height: 100vh;
+  min-height: 340px;
+  padding: clamp(20px, 4.4vw, 52px) clamp(20px, 5vw, 56px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 44% at 88% 8%, rgba(199, 248, 90, 0.1), transparent 66%),
+    radial-gradient(ellipse 40% 40% at 2% 92%, rgba(255, 181, 120, 0.07), transparent 70%),
+    #06100b;
+}
+
+.fx-svg__copy { min-width: 0; }
+
+.fx-svg__eyebrow {
+  margin: 0 0 clamp(9px, 1.5vw, 14px);
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.52rem, 0.78vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-svg__title {
+  max-width: 11ch;
+  margin: 0 0 clamp(10px, 1.6vw, 16px);
+  font-size: clamp(1.8rem, 4.4vw, 3.7rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.97;
+}
+
+.fx-svg__title em {
+  display: block;
+  color: #c7f85a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.fx-svg__text {
+  max-width: 32ch;
+  margin: 0;
+  color: #a4b3a4;
+  font-size: clamp(0.84rem, 1.15vw, 0.95rem);
+  line-height: 1.62;
+}
+
+.fx-svg__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: clamp(12px, 1.8vw, 18px) 0 0;
+  color: #f3f6e9;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.52rem, 0.76vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+
+.fx-svg__hint span { color: #c7f85a; }
+.fx-svg__hint.is-hidden { opacity: 0; }
+
+.fx-svg__canvas {
+  min-width: 0;
+  padding: clamp(8px, 1.4vw, 14px);
+  border: 1px solid rgba(243, 246, 233, 0.13);
+  border-radius: clamp(18px, 2.6vw, 26px);
+  background:
+    radial-gradient(ellipse 80% 80% at 64% 28%, rgba(199, 248, 90, 0.09), transparent 64%),
+    linear-gradient(165deg, #10231a 0%, #091710 100%);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.fx-svg__map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+}
+
+.fx-svg__path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 5px rgba(199, 248, 90, 0.35));
+}
+
+.fx-svg__stop circle:first-child { filter: drop-shadow(0 0 8px rgba(199, 248, 90, 0.32)); }
+
+.fx-svg__star {
+  opacity: 0.08;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+
+.fx-svg.is-done .fx-svg__star {
+  opacity: 1;
+  transform: scale(1);
+  animation: fx-svg-pulse 1.9s ease-out 0.15s 1;
+}
+
+@keyframes fx-svg-pulse {
+  0% { transform: scale(1); }
+  42% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.fx-svg__steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: clamp(7px, 1vw, 10px) 4px 2px;
+  color: #8fa192;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.46rem, 0.68vw, 0.55rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .fx-svg__sticky {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 8px;
+    padding: 14px 18px;
+  }
+  .fx-svg__eyebrow { margin-bottom: 5px; font-size: 0.48rem; }
+  .fx-svg__title { max-width: none; margin-bottom: 5px; font-size: clamp(1.45rem, 6.6vw, 2.1rem); }
+  .fx-svg__title em { display: inline; }
+  .fx-svg__text { max-width: 40ch; font-size: 0.78rem; line-height: 1.5; }
+  .fx-svg__hint { margin-top: 6px; font-size: 0.48rem; }
+  .fx-svg__map { max-height: 218px; }
+  .fx-svg__canvas { padding: 7px 8px; border-radius: 17px; }
+  .fx-svg__steps { font-size: 0.43rem; gap: 4px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-svg { min-height: 100vh; }
+  .fx-svg__sticky { position: relative; }
+  .fx-svg__path { stroke-dashoffset: 0; }
+  .fx-svg__star { opacity: 1; transform: none; transition: none; animation: none; }
+  .fx-svg__hint { display: none; }
+}

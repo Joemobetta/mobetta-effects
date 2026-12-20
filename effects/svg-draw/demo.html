@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll SVG Draw — premium demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Scroll SVG Draw: An SVG route and star draw themselves in step with the scroll, then finish with a pulse.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/svg-draw/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Scroll SVG Draw — premium demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Scroll SVG Draw: An SVG route and star draw themselves in step with the scroll, then finish with a pulse.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/svg-draw/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#premium"><span aria-hidden="true">←</span> All premium effects</a>
+    <p class="fx-demo__label">MoBetta <span class="fx-demo__pro">Premium</span> <span aria-hidden="true">/</span> <strong>Scroll SVG Draw</strong></p>
+  </header>
+
+  <main>
+<section class="fx-svg" data-fx-svg aria-label="Scroll SVG draw demo">
+  <div class="fx-svg__sticky">
+    <div class="fx-svg__copy">
+      <p class="fx-svg__eyebrow">From first call to first mow</p>
+      <h2 class="fx-svg__title">Three easy stops. <em>One tidy yard.</em></h2>
+      <p class="fx-svg__text">Scroll to trace the route.</p>
+      <p class="fx-svg__hint" data-svg-hint><span aria-hidden="true">↓</span> Keep scrolling</p>
+    </div>
+
+    <div class="fx-svg__canvas">
+      <svg class="fx-svg__map" viewBox="0 0 620 360" role="img" aria-label="A winding route from a first call, through a game plan, to a finished yard marked by a star.">
+        <defs>
+          <linearGradient id="fx-svg-grad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffb578"/>
+            <stop offset="0.5" stop-color="#c7f85a"/>
+            <stop offset="1" stop-color="#9bd8ff"/>
+          </linearGradient>
+        </defs>
+        <path class="fx-svg__path-bg" d="M42 286 C 150 286, 150 118, 274 132 S 410 280, 470 200 S 522 86, 574 72" fill="none" stroke="rgba(243,246,233,0.14)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11"/>
+        <path class="fx-svg__path" data-svg-path d="M42 286 C 150 286, 150 118, 274 132 S 410 280, 470 200 S 522 86, 574 72" pathLength="1" fill="none" stroke="url(#fx-svg-grad)" stroke-width="5" stroke-linecap="round"/>
+        <g class="fx-svg__stop" aria-hidden="true">
+          <circle cx="42" cy="286" r="10" fill="#07120b" stroke="#ffb578" stroke-width="3"/>
+          <circle cx="42" cy="286" r="3.5" fill="#ffb578"/>
+        </g>
+        <g class="fx-svg__stop" aria-hidden="true">
+          <circle cx="274" cy="132" r="10" fill="#07120b" stroke="#c7f85a" stroke-width="3"/>
+          <circle cx="274" cy="132" r="3.5" fill="#c7f85a"/>
+        </g>
+        <g class="fx-svg__stop" aria-hidden="true">
+          <circle cx="470" cy="200" r="10" fill="#07120b" stroke="#9bd8ff" stroke-width="3"/>
+          <circle cx="470" cy="200" r="3.5" fill="#9bd8ff"/>
+        </g>
+        <g class="fx-svg__star" data-svg-star aria-hidden="true">
+          <path d="M574 40 L583 62 L607 64 L589 80 L594 104 L574 91 L554 104 L559 80 L541 64 L565 62 Z" fill="#c7f85a" stroke="#07120b" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <div class="fx-svg__steps" aria-hidden="true">
+        <span>01 · Call or text</span>
+        <span>02 · Pick a date</span>
+        <span>03 · Enjoy the curb</span>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <script src="effect.js"></script>
+</body>
+</html>
