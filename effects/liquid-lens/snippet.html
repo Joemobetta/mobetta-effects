@@ -1,0 +1,59 @@
+<section class="fx-ll" data-fx-ll aria-label="Liquid lens before and after">
+  <svg class="fx-ll__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="fx-ll-warp" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+        <feGaussianBlur in="warp" stdDeviation="0.35"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="fx-ll__stage">
+    <div class="fx-ll__head">
+      <p class="fx-ll__kicker">The MoBetta lens</p>
+      <h2 class="fx-ll__title">A clean finish, <em>ripple and all.</em></h2>
+      <p class="fx-ll__copy">Move the lens across the yard. The glass bends the view like water, while the crisp finish stays underneath.</p>
+    </div>
+
+    <div class="fx-ll__frame" data-ll-frame>
+      <div class="fx-ll__base" data-ll-base>
+        <div class="fx-ll__scene">
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="#f2c58f"/>
+            <circle cx="648" cy="94" r="54" fill="#fff0bd"/>
+            <path d="M0 280 Q 150 210 330 268 T 800 235 V500 H0Z" fill="#3e7a4d"/>
+            <rect x="290" y="190" width="230" height="135" rx="4" fill="#f3e7cf"/>
+            <path d="M268 196 L405 110 L542 196Z" fill="#794528"/>
+            <rect x="375" y="242" width="52" height="83" rx="3" fill="#365a3f"/>
+            <rect x="316" y="220" width="34" height="32" rx="3" fill="#ffd67f"/>
+            <rect x="458" y="220" width="34" height="32" rx="3" fill="#ffd67f"/>
+            <circle cx="610" cy="258" r="56" fill="#2f6f40"/>
+            <circle cx="682" cy="284" r="40" fill="#377b46"/>
+            <rect x="604" y="296" width="14" height="45" fill="#5b3823"/>
+            <path d="M0 330 H800 V500 H0Z" fill="#4f9c48"/>
+            <path d="M0 330 L800 392 V426 L0 364Z" fill="#3f8a3f"/>
+            <path d="M0 398 L800 460 V494 L0 432Z" fill="#3f8a3f"/>
+            <path d="M0 466 L800 404 V438 L0 500Z" fill="#3f8a3f"/>
+            <rect x="96" y="378" width="82" height="38" rx="10" fill="#ffb578"/>
+            <circle cx="112" cy="418" r="11" fill="#07120b"/>
+            <circle cx="162" cy="418" r="11" fill="#07120b"/>
+            <path d="M310 420 q 14 -34 36 -44 M310 420 q 4 -34 18 -50 M310 420 q 20 -26 42 -30" fill="none" stroke="#ffb578" stroke-width="8" stroke-linecap="round"/>
+            <path d="M700 390 l12 8 -8 12" fill="none" stroke="#ffb578" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="700" cy="356" r="8" fill="#ffd67f"/>
+            <circle cx="726" cy="366" r="6" fill="#fff0bd"/>
+          </svg>
+        </div>
+      </div>
+
+      <span class="fx-ll__badge">After · crisp lines</span>
+      <span class="fx-ll__hint" data-ll-hint>Move pointer or drag to bend the view</span>
+
+      <div class="fx-ll__lens is-away" data-ll-lens aria-hidden="true">
+        <div class="fx-ll__lens-art" data-ll-art></div>
+        <span class="fx-ll__glint"></span>
+        <span class="fx-ll__lens-tag">Liquid lens</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -119,3 +119,216 @@ html.is-embed body.fx-demo {
     display: none;
   }
 }
+
+/* Free-effect info panel: description, copy button, and snippet preview. */
+.fx-demo__info {
+  position: relative;
+  z-index: 5;
+  width: min(100% - clamp(32px, 8vw, 88px), 980px);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 46px) 0 clamp(44px, 6vw, 76px);
+  border-top: 1px solid rgba(243, 246, 233, 0.12);
+}
+
+.fx-demo__kicker {
+  margin: 0 0 12px;
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-demo__info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px 28px;
+}
+
+.fx-demo__info-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.fx-demo__info h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.fx-demo__desc {
+  max-width: 62ch;
+  margin: 0;
+  color: #a4b3a4;
+  font-size: clamp(0.92rem, 1.3vw, 1rem);
+  line-height: 1.65;
+}
+
+.fx-demo__actions {
+  flex: 0 0 auto;
+  padding-top: 4px;
+}
+
+.fx-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #c7f85a;
+  color: #07120b;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(199, 248, 90, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.fx-copy-btn:hover {
+  background: #d6ff7d;
+  box-shadow: 0 14px 32px rgba(199, 248, 90, 0.23);
+  transform: translateY(-2px);
+}
+
+.fx-copy-btn:active {
+  transform: translateY(0);
+}
+
+.fx-copy-btn:focus-visible {
+  outline: 2px solid #c7f85a;
+  outline-offset: 3px;
+}
+
+.fx-copy-btn.is-copied {
+  background: #f3f6e9;
+  color: #07120b;
+}
+
+.fx-copy-btn.is-error {
+  background: #ffb578;
+  color: #241109;
+}
+
+.fx-copy-btn__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.fx-copy-btn__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fx-demo__snippet {
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 246, 233, 0.12);
+  border-radius: 18px;
+  background: #050d09;
+}
+
+.fx-demo__snippet summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  color: #f3f6e9;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fx-demo__snippet summary::-webkit-details-marker {
+  display: none;
+}
+
+.fx-demo__snippet summary::after {
+  content: "+";
+  color: #c7f85a;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.fx-demo__snippet[open] summary::after {
+  content: "−";
+}
+
+.fx-demo__snippet summary:focus-visible {
+  outline: 2px solid #c7f85a;
+  outline-offset: -2px;
+}
+
+.fx-demo__snippet pre {
+  max-height: 420px;
+  margin: 0;
+  padding: 16px 18px 18px;
+  overflow: auto;
+  border-top: 1px solid rgba(243, 246, 233, 0.1);
+  color: #dce7d6;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  white-space: pre;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fx-demo__snippet code {
+  font: inherit;
+}
+
+.fx-demo__status {
+  min-height: 1.3em;
+  margin: 12px 0 0;
+  color: #c7f85a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+html.is-embed .fx-demo__info {
+  display: none !important;
+}
+
+@media (max-width: 560px) {
+  .fx-demo__info-grid {
+    gap: 16px;
+  }
+
+  .fx-demo__actions {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .fx-demo__snippet pre {
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-copy-btn {
+    transition: none;
+  }
+}

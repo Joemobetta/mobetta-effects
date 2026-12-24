@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rolling Odometer — free demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Rolling Odometer: Counts up like a mechanical odometer, with each digit wheel rolling into place as the stats enter view.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/odometer/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Rolling Odometer — free demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Rolling Odometer: Counts up like a mechanical odometer, with each digit wheel rolling into place as the stats enter view.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/odometer/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-odometer"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Rolling Odometer</strong></p>
+  </header>
+
+  <main>
+    <section class="fx-od" data-fx-od aria-label="Rolling odometer stats">
+      <div class="fx-od__stage">
+        <p class="fx-od__kicker">The numbers we like to see</p>
+        <h2 class="fx-od__title">Proof that <em>mobetta</em> adds up.</h2>
+
+        <div class="fx-od__grid" data-od-grid>
+          <article class="fx-od__stat">
+            <p class="fx-od__label">Yards refreshed</p>
+            <p class="fx-od__value" data-odometer="2400" data-suffix="+" aria-label="2,400 plus yards refreshed">2400+</p>
+            <p class="fx-od__note">Across Gladstone and the KC metro</p>
+          </article>
+          <article class="fx-od__stat">
+            <p class="fx-od__label">Happy neighbors</p>
+            <p class="fx-od__value" data-odometer="98" data-suffix="%" aria-label="98 percent happy neighbors">98%</p>
+            <p class="fx-od__note">Repeat clients and referrals</p>
+          </article>
+          <article class="fx-od__stat">
+            <p class="fx-od__label">Years growing</p>
+            <p class="fx-od__value" data-odometer="12" data-suffix="" aria-label="12 years growing">12</p>
+            <p class="fx-od__note">Local roots, year after year</p>
+          </article>
+        </div>
+
+        <div class="fx-od__foot">
+          <p class="fx-od__hint"><span aria-hidden="true">✦</span> The wheels roll when the row enters view</p>
+          <button class="fx-od__replay" type="button" data-od-replay>Roll again <span aria-hidden="true">↻</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="fx-demo__info" aria-labelledby="fx-info-title">
+    <p class="fx-demo__kicker">Free effect · Copy &amp; paste</p>
+    <div class="fx-demo__info-grid">
+      <div class="fx-demo__info-copy">
+        <h1 id="fx-info-title">Rolling Odometer</h1>
+        <p class="fx-demo__desc">Counts up like a mechanical odometer, with each digit wheel rolling into place as the stats enter view.</p>
+      </div>
+      <div class="fx-demo__actions">
+        <button class="fx-copy-btn" type="button" data-copy-demo="odometer" data-name="Rolling Odometer" aria-label="Copy code for Rolling Odometer">
+          <span class="fx-copy-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"></path></svg></span>
+          <span class="fx-copy-btn__text">Copy code</span>
+        </button>
+      </div>
+    </div>
+    <details class="fx-demo__snippet">
+      <summary>View the copy-paste snippet</summary>
+      <pre tabindex="0"><code data-demo-snippet>Loading snippet…</code></pre>
+    </details>
+    <p class="fx-demo__status" data-demo-status role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="effect.js"></script>
+  <script src="../../assets/js/demo-copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+/* Magnet CTA — a button and its service chips lean toward the pointer. */
+.fx-mg,
+.fx-mg *,
+.fx-mg *::before,
+.fx-mg *::after { box-sizing: border-box; }
+
+.fx-mg {
+  --mg-lime: #c7f85a;
+  --mg-gold: #ffb578;
+  --mg-ink: #f3f6e9;
+  --mg-muted: #a4b3a4;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 58% 52% at 82% 8%, rgba(199, 248, 90, 0.14), transparent 66%),
+    radial-gradient(ellipse 48% 48% at 4% 96%, rgba(255, 181, 120, 0.12), transparent 70%),
+    #06100b;
+  color: var(--mg-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-mg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(235, 248, 224, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 248, 224, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 8%, transparent 74%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 8%, transparent 74%);
+  pointer-events: none;
+}
+
+.fx-mg__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(18px, 3.4vw, 40px) clamp(18px, 4.5vw, 48px);
+  text-align: center;
+  touch-action: pan-y;
+}
+
+.fx-mg__kicker {
+  margin: 0 0 9px;
+  color: var(--mg-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.54rem, 0.82vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-mg__title {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(1.7rem, 4.2vw, 3.35rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.fx-mg__title em {
+  color: var(--mg-gold);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.96em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-mg__copy {
+  max-width: 42ch;
+  margin: clamp(8px, 1.4vw, 14px) 0 0;
+  color: var(--mg-muted);
+  font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+  line-height: 1.55;
+}
+
+.fx-mg__field {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 560px);
+  height: clamp(168px, 32vh, 210px);
+  margin-top: clamp(6px, 1.4vw, 14px);
+}
+
+.fx-mg__btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 16px);
+  max-width: 82%;
+  padding: clamp(11px, 1.6vw, 15px) clamp(15px, 2.2vw, 24px) clamp(11px, 1.6vw, 15px) clamp(17px, 2.4vw, 26px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d6ff7d 0%, #c7f85a 48%, #a6e23c 100%);
+  color: #07120b;
+  text-decoration: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 0 7px rgba(199, 248, 90, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  will-change: transform;
+}
+
+.fx-mg__btn-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+
+.fx-mg__btn-kicker {
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.48rem, 0.7vw, 0.56rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.fx-mg__btn-label {
+  font-size: clamp(0.95rem, 1.6vw, 1.22rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.fx-mg__btn-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 3.2vw, 36px);
+  height: clamp(28px, 3.2vw, 36px);
+  flex: none;
+  border-radius: 50%;
+  background: #07120b;
+  color: var(--mg-lime);
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.fx-mg__btn:hover .fx-mg__btn-arrow {
+  transform: translateX(3px);
+}
+
+.fx-mg__btn:focus-visible {
+  outline: 2px solid #f3f6e9;
+  outline-offset: 5px;
+}
+
+.fx-mg__ring {
+  position: absolute;
+  z-index: 1;
+  width: clamp(210px, 34vw, 280px);
+  height: clamp(210px, 34vw, 280px);
+  border: 1px dashed rgba(199, 248, 90, 0.32);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fx-mg__ring::before,
+.fx-mg__ring::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mg-gold);
+  box-shadow: 0 0 0 4px rgba(255, 181, 120, 0.14);
+}
+
+.fx-mg__ring::before {
+  top: 12%;
+  left: 15%;
+}
+
+.fx-mg__ring::after {
+  right: 10%;
+  bottom: 18%;
+  background: var(--mg-lime);
+  box-shadow: 0 0 0 4px rgba(199, 248, 90, 0.14);
+}
+
+.fx-mg__chip {
+  position: absolute;
+  z-index: 3;
+  padding: 7px 11px;
+  border: 1px solid rgba(243, 246, 233, 0.16);
+  border-radius: 999px;
+  background: rgba(14, 32, 23, 0.92);
+  color: #e9f0e3;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.52rem, 0.78vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fx-mg__chip::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--mg-lime);
+  vertical-align: 1px;
+}
+
+.fx-mg__chip--1 {
+  top: 6%;
+  left: 2%;
+}
+
+.fx-mg__chip--2 {
+  top: 10%;
+  right: 2%;
+}
+
+.fx-mg__chip--2::before {
+  background: var(--mg-gold);
+}
+
+.fx-mg__chip--3 {
+  bottom: 5%;
+  left: 10%;
+}
+
+.fx-mg__chip--3::before {
+  background: #9bd8ff;
+}
+
+.fx-mg__hint {
+  margin: 0;
+  color: var(--mg-muted);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 520px) {
+  .fx-mg__field {
+    height: 172px;
+  }
+
+  .fx-mg__chip--1 {
+    left: 0;
+  }
+
+  .fx-mg__chip--2 {
+    right: 0;
+  }
+
+  .fx-mg__chip--3 {
+    left: 4%;
+  }
+
+  .fx-mg__btn {
+    max-width: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-mg__btn,
+  .fx-mg__chip,
+  .fx-mg__ring {
+    will-change: auto;
+  }
+
+  .fx-mg__btn-arrow {
+    transition: none;
+  }
+}

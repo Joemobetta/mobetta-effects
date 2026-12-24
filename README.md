@@ -2,7 +2,7 @@
 
 A free and premium special effects library for small business websites, made by [Joegetta MoBetta LLC](https://joemobetta.com) in Gladstone, Missouri.
 
-The gallery includes **8 free copy-paste effects** and **29 premium effects** with live demos, plus **website development and personal web design** for business owners. Open the gallery, try any effect live, press **Copy code** on a free effect, and paste one block of HTML, CSS, and vanilla JavaScript into any page. No frameworks or build step. Premium effects are set up personally by Joe.
+The gallery includes **21 free copy-paste effects** and **29 premium effects** with live demos, plus **website development and personal web design** for business owners. Open the gallery, try any effect live, press **Copy code** on a free effect, and paste one block of HTML, CSS, and vanilla JavaScript into any page. No frameworks or build step. Premium effects are set up personally by Joe.
 
 ---
 
@@ -28,10 +28,10 @@ npx serve .
 
 ```text
 .
-├── index.html                  # Landing page: 8 free cards, 29 premium previews, services, FAQ
+├── index.html                  # Landing page: 21 free cards, 29 premium previews, services, FAQ
 ├── README.md
 ├── robots.txt                  # Crawler rules + sitemap URL
-├── sitemap.xml                 # Homepage + 37 demo URLs (clean /effects/<slug>/demo)
+├── sitemap.xml                 # Homepage + 50 demo URLs (clean /effects/<slug>/demo)
 ├── wrangler.toml               # Cloudflare Pages config: repo root, no build step
 ├── assets/
 │   ├── favicon.svg
@@ -54,18 +54,22 @@ npx serve .
     ├── section-reveal/
     ├── number-counter/
     ├── headline-reveal/
-    ├── marquee-ticker/
+    ├── marquee-ticker/         # 08 Service Ticker (free)
+    ├── scroll-filmstrip/       # 09 Scroll Filmstrip (free, new batch)
+    ├── sticky-stack/           # 10 Sticky Stack (free, new batch)
+    ├── mower-line/             # 11 Mower Route (free, new batch)
+    ├── ...                     # 12–21: 10 more free effects, same 4-file layout
     ├── kinetic-headline/       # P01 Kinetic Headline (premium)
     ├── scroll-highlight-text/  # P02 Scroll Highlight Copy (premium)
     ├── ...                     # P03–P29 premium folders: same 4-file layout
     └── cursor-glow-trail/      # P29 Cursor Glow Trail (premium)
 ```
 
-Every effect folder (free and premium) contains `demo.html`, `snippet.html`, `effect.css`, and `effect.js`, and `demo.html?embed=1` is the page loaded inside the gallery cards. Only the 8 free effects are wired to the **Copy code** builder. Premium effects are preview-only on this site; ask Joe about the premium pack or a website project to add them.
+Every effect folder (free and premium) contains `demo.html`, `snippet.html`, `effect.css`, and `effect.js`, and `demo.html?embed=1` is the page loaded inside the gallery cards. Only the 21 free effects are wired to the **Copy code** builder. The 13 new free demo pages also show a short description, a snippet preview, and their own **Copy code** button below the demo, powered by `assets/js/demo-copy.js`. Premium effects are preview-only on this site; ask Joe about the premium pack or a website project to add them.
 
 ---
 
-## Free effects (8 copy-paste)
+## Free effects (21 copy-paste)
 
 These are the free effects on the page. Each card has a live preview, a copyable snippet, and a full demo.
 
@@ -79,6 +83,19 @@ These are the free effects on the page. Each card has a live preview, a copyable
 | 06 | **Count Up Stats** | `number-counter` | Counts numbers up from zero when the stats row enters view. | Reviews, jobs done, years open |
 | 07 | **Staggered Headline** | `headline-reveal` | Rises a big headline word by word on page load. | Homepage hero, landing pages, promos |
 | 08 | **Service Ticker** | `marquee-ticker` | A bold band of service names that scrolls and pauses on hover. | Between sections, hero footer |
+| 09 | **Scroll Filmstrip** | `scroll-filmstrip` | Pins a wide photo strip and glides it sideways as the visitor scrolls down, with a progress bar and numbered captions. | Project gallery, seasonal work, service area |
+| 10 | **Sticky Stack** | `sticky-stack` | Stacks four offer cards like a deck of lawn-care coupons, pinning each one as the next slides over it. | Seasonal offers, service tiers, step-by-step plans |
+| 11 | **Mower Route** | `mower-line` | Draws a mowing route and rolls a tiny mower along it as the visitor scrolls, then reveals crisp lawn stripes. | Process, service area, how-it-works |
+| 12 | **Magnet CTA** | `magnet-cta` | A bold quote button leans toward the pointer and pulls three service chips along with it, then springs back. | Hero call-to-action, booking buttons, phone links |
+| 13 | **Liquid Lens** | `liquid-lens` | A glassy lens follows the pointer over the lawn scene and bends the view like water, while the crisp finish stays underneath. | Before/after photos, featured work, gallery |
+| 14 | **Foil Tilt Ticket** | `foil-tilt` | A lawn-care club ticket tilts in 3D with the pointer while a gold foil glare slides across its face. | Membership cards, seasonal passes, gift cards |
+| 15 | **Dot Constellation** | `dot-constellation` | Glowing gold and green dots drift across a dark sky and link up when they come close, with a headline in the middle. | Hero backdrops, tech-forward service pages, dark sections |
+| 16 | **Liquid Gold** | `liquid-gold` | A real WebGL shader pours slow liquid gold and deep green across the background, and leans toward the pointer. | Premium hero backdrops, launch pages, seasonal offers |
+| 17 | **Blob Reveal** | `blob-reveal` | An organic blob mask drifts over a lawn scene and morphs between a dull before and a fresh after as you drag or move. | Before/after results, seasonal transformations, hero visuals |
+| 18 | **Spring Letters** | `spring-type` | A bold headline bounces in letter by letter on real springs, and each letter jumps when the pointer brushes it. | Hero headlines, offer banners, service intros |
+| 19 | **Rolling Odometer** | `odometer` | Counts up like a mechanical odometer, with each digit wheel rolling into place as the stats enter view. | Jobs completed, happy neighbors, years in business |
+| 20 | **Spotlight Grid** | `spotlight-grid` | A moving spotlight reveals a grid of rich lawn and home scenes from the dark, and follows the pointer or finger across the grid. | Portfolio grid, service gallery, showcase sections |
+| 21 | **Scratch & Save** | `scratch-reveal` | Scratches off a gold foil layer with a finger or mouse to reveal a seasonal lawn-care offer. A button reveals it too. | Seasonal promos, coupon offers, launch reveals |
 
 Each folder has a `demo.html` you can open on its own:
 
@@ -154,7 +171,7 @@ No prices or delivery terms are listed on the site. Visitors are sent to Joe for
 
 ## Use one effect on an existing page
 
-This copy-paste workflow is for the 8 free effects. For premium effects, email Joe or start from the **Add to my site** / **Get a website** links on the homepage.
+This copy-paste workflow is for the 21 free effects. For premium effects, email Joe or start from the **Add to my site** / **Get a website** links on the homepage.
 
 1. Open the gallery and find a free effect you want.
 2. Press **Copy code**.
@@ -216,6 +233,19 @@ body { margin: 0; }
 | Count Up Stats | Normal page scroll | Final numbers, no count-up | Final numbers |
 | Staggered Headline | Normal page scroll | Headline shown at once | Plain heading, readable |
 | Service Ticker | Normal page scroll | Static wrapped list | Static wrapped list |
+| Scroll Filmstrip | Normal page scroll in enhanced mode; native strip scroll in calm mode | Unpins and shows a native horizontal strip | Native horizontal strip |
+| Sticky Stack | Normal page scroll | Cards stack normally, no pinning or scaling | Normal card list |
+| Mower Route | Normal page scroll | Full route drawn with the mower at the end, no pinning | Full route drawn, mower at the end |
+| Magnet CTA | Normal Tab and Enter on the quote link | No magnetic pull; static button and chips | Static button and chips |
+| Liquid Lens | Pointer or touch; all copy stays outside the lens | Lens hidden, clean scene shown | Clean scene shown |
+| Foil Tilt Ticket | Static card, content fully readable | Flat card, no tilt, soft static glare | Static card |
+| Dot Constellation | Copy and stats stay readable over the canvas | One still frame, no pointer links | CSS gradient backdrop, readable copy |
+| Liquid Gold | Normal Tab and Enter on the button | One still WebGL frame, no pointer stir | CSS gradient fallback |
+| Blob Reveal | Pointer or touch; legend and copy stay readable | Static blob comparison | Full after scene shown |
+| Spring Letters | Replay button; title has an `aria-label` | Static headline, replay hidden | Plain heading |
+| Rolling Odometer | Replay button; each value has an `aria-label` | Final numbers shown at once, replay hidden | Plain final numbers |
+| Spotlight Grid | Pointer or touch; tile labels stay readable | Full gallery shown, no spotlight or auto-orbit | Full gallery shown |
+| Scratch & Save | Reveal offer button; offer link is keyboard focusable | Offer revealed at once, foil and button hidden | Offer shown without foil |
 
 Screen readers get the final value for counters (a visually hidden sentence) and a single readable heading for Staggered Headline (`aria-label` on the heading, animated words hidden from the accessibility tree).
 
@@ -293,7 +323,7 @@ Premium metadata lives in the `PREMIUM_EFFECTS` array in `assets/js/gallery.js` 
 
 When you add or change an effect (free or premium), update these places by hand so the docs, SEO, and counts stay honest:
 
-- `index.html`: the `<noscript>` demo links (free and premium), hero stats (`37` / `08` / `29`), section counts, FAQ answers, and the JSON-LD `ItemList` items.
+- `index.html`: the `<noscript>` demo links (free and premium), hero stats (`50` / `21` / `29`), section counts, FAQ answers, and the JSON-LD `ItemList` items.
 - `sitemap.xml`: add or remove the clean demo URL (`https://mobetta-effects.pages.dev/effects/<slug>/demo`) and update `<lastmod>`.
 - `README.md`: the free or premium table and the accessibility notes.
 
@@ -318,7 +348,7 @@ Free demo pages carry a canonical URL and social meta tags; premium demo pages a
 3. Joins the pieces into one block: markup, a `<style>` block (with a one-line `body { margin: 0; }` page base), and a `<script>` block when the JS file has content.
 4. Copies the text to the clipboard, with a fallback for older browsers. The button label and the status toast confirm success or show an error.
 
-The generated text is cached in memory for that page view, so pressing Copy again is instant.
+The generated text is cached in memory for that page view, so pressing Copy again is instant. The 13 new free demo pages run the same builder from `assets/js/demo-copy.js`, so their **Copy code** button copies the same bundle shown in the snippet preview.
 
 ---
 
@@ -329,8 +359,8 @@ The landing page and demos include:
 - **Unique titles and descriptions** for the homepage, free demos, and premium demos.
 - **Canonical URLs** using clean `/effects/<slug>/demo` paths (Cloudflare Pages redirects `.html` demo URLs to the clean form).
 - **Open Graph and Twitter cards** with `assets/og-image.png` (1200x630).
-- **JSON-LD structured data** on the homepage: `Organization` (contact, location, services, sameAs), `WebSite`, `WebPage`, `ItemList` for the 29 premium effects, `ItemList` for the 8 free effects, `ItemList` of 3 `Service` entries, and `FAQPage` that matches the visible FAQ.
-- **`robots.txt`** and **`sitemap.xml`** with the homepage plus all 37 demo URLs.
+- **JSON-LD structured data** on the homepage: `Organization` (contact, location, services, sameAs), `WebSite`, `WebPage`, `ItemList` for the 29 premium effects, `ItemList` for the 21 free effects, `ItemList` of 3 `Service` entries, and `FAQPage` that matches the visible FAQ.
+- **`robots.txt`** and **`sitemap.xml`** with the homepage plus all 50 demo URLs.
 - **Crawlable fallback content**: the visible FAQ, service descriptions, and `<noscript>` lists of every demo link.
 - **One `h1`**, logical `h2`/`h3` headings, descriptive link text, `mailto:` and `tel:` contact links, and lazy-loaded demo iframes.
 
@@ -378,4 +408,4 @@ The site needs no environment variables, no functions, and no server.
 
 ## License and use
 
-The 8 free effects are free to use, copy, and change for your own business or your clients' sites. The 29 premium effects are preview-only on this site and are set up through Joegetta MoBetta; email [joseph@joemobetta.com](mailto:joseph@joemobetta.com) about the premium pack or a website project. Artwork is original SVG made for this library. Check that any photo or text you swap in is yours or properly licensed.
+The 21 free effects are free to use, copy, and change for your own business or your clients' sites. The 29 premium effects are preview-only on this site and are set up through Joegetta MoBetta; email [joseph@joemobetta.com](mailto:joseph@joemobetta.com) about the premium pack or a website project. Artwork is original SVG made for this library. Check that any photo or text you swap in is yours or properly licensed.

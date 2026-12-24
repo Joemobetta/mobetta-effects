@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blob Reveal — free demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Blob Reveal: An organic blob mask drifts over a lawn scene and morphs between a dull before and a fresh after as you drag or move.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/blob-reveal/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Blob Reveal — free demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Blob Reveal: An organic blob mask drifts over a lawn scene and morphs between a dull before and a fresh after as you drag or move.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/blob-reveal/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-blob-reveal"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Blob Reveal</strong></p>
+  </header>
+
+  <main>
+    <section class="fx-br" data-fx-br aria-label="Blob reveal before and after">
+      <svg class="fx-br__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="fx-br-clip" clipPathUnits="objectBoundingBox">
+            <path data-br-blob d="M 0.5 0.12 C 0.68 0.12 0.88 0.26 0.88 0.5 C 0.88 0.74 0.68 0.88 0.5 0.88 C 0.32 0.88 0.12 0.74 0.12 0.5 C 0.12 0.26 0.32 0.12 0.5 0.12 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div class="fx-br__stage">
+        <div class="fx-br__head">
+          <p class="fx-br__kicker">Before / after</p>
+          <h2 class="fx-br__title">From “meh” to <em>mobetta.</em></h2>
+          <p class="fx-br__copy">Drag the green blob across the yard. The dull before melts into a fresh, striped finish.</p>
+        </div>
+
+        <div class="fx-br__frame" data-br-frame>
+          <div class="fx-br__layer fx-br__layer--before" data-br-before>
+            <div class="fx-br__art">
+              <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="800" height="460" fill="#e9c08b"/>
+                <circle cx="648" cy="80" r="46" fill="#fff0bd"/>
+                <path d="M0 250 Q 160 200 330 242 T 800 218 V460 H0Z" fill="#3e7a4d"/>
+                <rect x="278" y="166" width="222" height="122" rx="4" fill="#f3e7cf"/>
+                <path d="M256 172 L389 94 L522 172Z" fill="#794528"/>
+                <rect x="358" y="214" width="50" height="74" rx="3" fill="#365a3f"/>
+                <rect x="304" y="194" width="32" height="28" rx="3" fill="#ffd67f"/>
+                <rect x="442" y="194" width="32" height="28" rx="3" fill="#ffd67f"/>
+                <circle cx="598" cy="236" r="54" fill="#2f6f40"/>
+                <circle cx="672" cy="260" r="38" fill="#377b46"/>
+                <rect x="592" y="272" width="13" height="40" fill="#5b3823"/>
+                <path d="M0 300 H800 V460 H0Z" fill="#4f9c48"/>
+                <path d="M0 300 L800 356 V388 L0 332Z" fill="#3f8a3f"/>
+                <path d="M0 360 L800 416 V448 L0 392Z" fill="#3f8a3f"/>
+                <path d="M0 424 L800 368 V400 L0 456Z" fill="#3f8a3f"/>
+                <path d="M62 402 C 64 360 60 338 54 316 M62 402 C 78 366 88 348 104 330 M62 402 C 50 368 42 350 28 334" fill="none" stroke="#2e6b3c" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="54" cy="316" r="13" fill="#ffb578"/>
+                <circle cx="104" cy="330" r="11" fill="#ffd67f"/>
+                <circle cx="28" cy="334" r="10" fill="#fff0bd"/>
+                <rect x="118" y="370" width="74" height="35" rx="10" fill="#ffb578"/>
+                <circle cx="133" cy="406" r="10" fill="#07120b"/>
+                <circle cx="179" cy="406" r="10" fill="#07120b"/>
+                <path d="M694 352 l11 8 -7 11" fill="none" stroke="#ffb578" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="fx-br__layer fx-br__layer--after" data-br-after aria-hidden="true"></div>
+
+          <div class="fx-br__legend" aria-hidden="true">
+            <span><i class="fx-br__swatch fx-br__swatch--before"></i>Before</span>
+            <span><i class="fx-br__swatch fx-br__swatch--after"></i>After</span>
+          </div>
+          <p class="fx-br__hint" data-br-hint>Drag the blob · or move your pointer</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="fx-demo__info" aria-labelledby="fx-info-title">
+    <p class="fx-demo__kicker">Free effect · Copy &amp; paste</p>
+    <div class="fx-demo__info-grid">
+      <div class="fx-demo__info-copy">
+        <h1 id="fx-info-title">Blob Reveal</h1>
+        <p class="fx-demo__desc">An organic blob mask drifts over a lawn scene and morphs between a dull before and a fresh after as you drag or move.</p>
+      </div>
+      <div class="fx-demo__actions">
+        <button class="fx-copy-btn" type="button" data-copy-demo="blob-reveal" data-name="Blob Reveal" aria-label="Copy code for Blob Reveal">
+          <span class="fx-copy-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"></path></svg></span>
+          <span class="fx-copy-btn__text">Copy code</span>
+        </button>
+      </div>
+    </div>
+    <details class="fx-demo__snippet">
+      <summary>View the copy-paste snippet</summary>
+      <pre tabindex="0"><code data-demo-snippet>Loading snippet…</code></pre>
+    </details>
+    <p class="fx-demo__status" data-demo-status role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="effect.js"></script>
+  <script src="../../assets/js/demo-copy.js"></script>
+</body>
+</html>

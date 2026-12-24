@@ -1,0 +1,225 @@
+/* Liquid Gold — a raw WebGL shader background with a CSS gradient fallback. */
+.fx-lg,
+.fx-lg *,
+.fx-lg *::before,
+.fx-lg *::after { box-sizing: border-box; }
+
+.fx-lg {
+  --lg-lime: #c7f85a;
+  --lg-gold: #ffcf8f;
+  --lg-ink: #f8f4e7;
+  --lg-muted: #d6cfbc;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 78% at 78% 36%, rgba(255, 181, 120, 0.58), transparent 62%),
+    radial-gradient(ellipse 54% 64% at 18% 76%, rgba(92, 169, 78, 0.48), transparent 68%),
+    linear-gradient(135deg, #0a1d13 0%, #123a24 46%, #3c2a12 100%);
+  color: var(--lg-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: pan-y;
+}
+
+.fx-lg__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.fx-lg.is-live .fx-lg__canvas {
+  opacity: 1;
+}
+
+.fx-lg__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(4, 11, 8, 0.82) 0%, rgba(4, 11, 8, 0.56) 42%, rgba(4, 11, 8, 0.1) 78%),
+    radial-gradient(ellipse 70% 70% at 50% 50%, transparent 40%, rgba(4, 11, 8, 0.42) 100%);
+  pointer-events: none;
+}
+
+.fx-lg__content {
+  position: relative;
+  z-index: 2;
+  width: min(100% - clamp(32px, 7vw, 80px), 1080px);
+  margin: 0 auto;
+  padding: clamp(46px, 6vw, 82px) 0 clamp(56px, 7vw, 86px);
+}
+
+.fx-lg__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  color: var(--lg-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.54rem, 0.82vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-lg__kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lg-lime);
+  box-shadow: 0 0 0 4px rgba(199, 248, 90, 0.16);
+}
+
+.fx-lg__title {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.15rem, 5.6vw, 5.3rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 0.94;
+  text-wrap: balance;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.4);
+}
+
+.fx-lg__title em {
+  color: var(--lg-gold);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.96em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-lg__copy {
+  max-width: 46ch;
+  margin: clamp(14px, 2vw, 20px) 0 0;
+  color: var(--lg-muted);
+  font-size: clamp(0.84rem, 1.16vw, 1rem);
+  line-height: 1.62;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.fx-lg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: clamp(20px, 3vw, 30px);
+}
+
+.fx-lg__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 21px;
+  border-radius: 999px;
+  background: var(--lg-gold);
+  color: #241109;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fx-lg__btn span {
+  transition: transform 0.2s ease;
+}
+
+.fx-lg__btn:hover {
+  background: #ffe0b4;
+  transform: translateY(-2px);
+}
+
+.fx-lg__btn:hover span {
+  transform: translateX(4px);
+}
+
+.fx-lg__btn:focus-visible {
+  outline: 2px solid #f8f4e7;
+  outline-offset: 4px;
+}
+
+.fx-lg__meta {
+  color: #e9e2d2;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-lg__hint {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  z-index: 3;
+  margin: 0;
+  color: #ded6c3;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .fx-lg {
+    align-items: center;
+  }
+
+  .fx-lg__veil {
+    background:
+      linear-gradient(180deg, rgba(4, 11, 8, 0.66) 0%, rgba(4, 11, 8, 0.46) 48%, rgba(4, 11, 8, 0.68) 100%),
+      radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, rgba(4, 11, 8, 0.38) 100%);
+  }
+
+  .fx-lg__content {
+    padding-top: 34px;
+    padding-bottom: 52px;
+  }
+
+  .fx-lg__title {
+    font-size: clamp(2rem, 10.5vw, 2.75rem);
+  }
+
+  .fx-lg__copy {
+    font-size: 0.82rem;
+  }
+
+  .fx-lg__hint {
+    font-size: 0.46rem;
+    letter-spacing: 0.07em;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-lg__canvas {
+    transition: none;
+  }
+
+  .fx-lg__btn,
+  .fx-lg__btn span {
+    transition: none;
+  }
+}

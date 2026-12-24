@@ -1,0 +1,287 @@
+/* Sticky Stack — CSS sticky cards that pin and recede as the next one arrives. */
+.fx-ss,
+.fx-ss *,
+.fx-ss *::before,
+.fx-ss *::after { box-sizing: border-box; }
+
+.fx-ss {
+  --ss-lime: #c7f85a;
+  --ss-gold: #ffb578;
+  --ss-ink: #f3f6e9;
+  --ss-muted: #a4b3a4;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 56% 38% at 86% 0%, rgba(255, 181, 120, 0.13), transparent 66%),
+    radial-gradient(ellipse 50% 40% at 8% 100%, rgba(199, 248, 90, 0.1), transparent 68%),
+    #06100b;
+  color: var(--ss-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-ss::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(235, 248, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 248, 224, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 10%, transparent 76%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 10%, transparent 76%);
+  pointer-events: none;
+}
+
+.fx-ss__stage {
+  width: min(100% - clamp(28px, 6vw, 64px), 820px);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 54px) 0 clamp(32px, 5vw, 56px);
+}
+
+.fx-ss__head {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  text-align: center;
+}
+
+.fx-ss__kicker {
+  margin: 0 0 9px;
+  color: var(--ss-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.56rem, 0.82vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-ss__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.3vw, 3.3rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.fx-ss__title em {
+  color: var(--ss-gold);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.96em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-ss__stack {
+  position: relative;
+}
+
+.fx-ss__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(290px, 45vh, 330px);
+  margin-bottom: 18px;
+  padding: clamp(20px, 3.4vw, 34px);
+  overflow: hidden;
+  border: 1px solid rgba(243, 246, 233, 0.14);
+  border-radius: clamp(20px, 2.8vw, 28px);
+  color: var(--ss-ink);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+  transform-origin: 50% 0%;
+  will-change: transform, filter;
+}
+
+.fx-ss__card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(243, 246, 233, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fx-ss__card--1 {
+  background:
+    radial-gradient(ellipse 65% 75% at 100% 0%, rgba(199, 248, 90, 0.18), transparent 62%),
+    linear-gradient(145deg, #143c27 0%, #0c2117 62%, #0a1912 100%);
+}
+
+.fx-ss__card--2 {
+  background:
+    radial-gradient(ellipse 65% 75% at 100% 0%, rgba(255, 181, 120, 0.2), transparent 62%),
+    linear-gradient(145deg, #2a2315 0%, #172418 58%, #0b1a13 100%);
+}
+
+.fx-ss__card--3 {
+  background:
+    radial-gradient(ellipse 65% 75% at 100% 0%, rgba(155, 216, 255, 0.14), transparent 62%),
+    linear-gradient(145deg, #122c2b 0%, #0b1d1c 58%, #081512 100%);
+}
+
+.fx-ss__card--4 {
+  background:
+    radial-gradient(ellipse 65% 75% at 100% 0%, rgba(199, 248, 90, 0.2), transparent 62%),
+    linear-gradient(145deg, #1a3b20 0%, #102414 55%, #1a1a10 100%);
+}
+
+.fx-ss__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fx-ss__num {
+  color: var(--ss-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.fx-ss__tag {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 181, 120, 0.36);
+  border-radius: 999px;
+  background: rgba(6, 16, 11, 0.35);
+  color: #ffd4ae;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fx-ss__card h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.fx-ss__card > p {
+  max-width: 48ch;
+  margin: 0 0 14px;
+  color: #c8d5c7;
+  font-size: clamp(0.86rem, 1.2vw, 0.96rem);
+  line-height: 1.58;
+}
+
+.fx-ss__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.fx-ss__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(243, 246, 233, 0.14);
+  border-radius: 999px;
+  background: rgba(4, 11, 8, 0.28);
+  color: #e3ecdf;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.fx-ss__chips li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ss-lime);
+}
+
+.fx-ss__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  min-height: 38px;
+  margin-top: auto;
+  color: var(--ss-lime);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.fx-ss__link span {
+  transition: transform 0.2s ease;
+}
+
+.fx-ss__link:hover {
+  color: #e4ff9e;
+}
+
+.fx-ss__link:hover span {
+  transform: translateX(4px);
+}
+
+.fx-ss__link:focus-visible {
+  outline: 2px solid var(--ss-lime);
+  outline-offset: 4px;
+}
+
+/* Enhanced mode: real sticky positioning and JS-driven depth. */
+.fx-ss.is-ready .fx-ss__stack {
+  padding-bottom: 4vh;
+}
+
+.fx-ss.is-ready .fx-ss__card {
+  position: sticky;
+  top: calc(12px + var(--i) * 9px);
+  margin-bottom: 16vh;
+}
+
+.fx-ss.is-ready .fx-ss__card:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .fx-ss__card {
+    min-height: 300px;
+    padding: 18px;
+  }
+
+  .fx-ss__card > p {
+    font-size: 0.82rem;
+  }
+
+  .fx-ss__chips li {
+    font-size: 0.64rem;
+    padding: 5px 8px;
+  }
+
+  .fx-ss.is-ready .fx-ss__card {
+    margin-bottom: 22vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ss__card {
+    will-change: auto;
+  }
+
+  .fx-ss__link span {
+    transition: none;
+  }
+}

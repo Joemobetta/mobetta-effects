@@ -1,0 +1,259 @@
+/* Liquid Lens — a circular glass lens with an SVG displacement filter. */
+.fx-ll,
+.fx-ll *,
+.fx-ll *::before,
+.fx-ll *::after { box-sizing: border-box; }
+
+.fx-ll {
+  --ll-lime: #c7f85a;
+  --ll-gold: #ffb578;
+  --ll-ink: #f3f6e9;
+  --ll-muted: #a4b3a4;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 58% 48% at 88% 4%, rgba(255, 181, 120, 0.12), transparent 64%),
+    radial-gradient(ellipse 52% 50% at 4% 96%, rgba(199, 248, 90, 0.11), transparent 68%),
+    #06100b;
+  color: var(--ll-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-ll__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-ll__stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 20px);
+  width: min(100% - clamp(28px, 6vw, 64px), 900px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(20px, 3.6vw, 42px) 0;
+}
+
+.fx-ll__head {
+  text-align: center;
+}
+
+.fx-ll__kicker {
+  margin: 0 0 8px;
+  color: var(--ll-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.56rem, 0.82vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-ll__title {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 3.2rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.fx-ll__title em {
+  color: var(--ll-gold);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.96em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.fx-ll__copy {
+  max-width: 56ch;
+  margin: 9px auto 0;
+  color: var(--ll-muted);
+  font-size: clamp(0.78rem, 1.08vw, 0.92rem);
+  line-height: 1.55;
+}
+
+.fx-ll__frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  max-height: 52vh;
+  overflow: hidden;
+  border: 1px solid rgba(243, 246, 233, 0.14);
+  border-radius: clamp(20px, 3vw, 30px);
+  background: #173a26;
+  box-shadow: 0 26px 58px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fx-ll__base,
+.fx-ll__lens-art,
+.fx-ll__scene,
+.fx-ll__scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fx-ll__scene svg {
+  display: block;
+}
+
+.fx-ll__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(6, 16, 11, 0.06) 0%, transparent 32%, rgba(6, 16, 11, 0.38) 100%);
+  pointer-events: none;
+}
+
+.fx-ll__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  padding: 7px 11px;
+  border: 1px solid rgba(243, 246, 233, 0.25);
+  border-radius: 999px;
+  background: rgba(6, 16, 11, 0.68);
+  color: var(--ll-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.fx-ll__hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  z-index: 4;
+  margin: 0;
+  color: #f3f6e9;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.fx-ll__lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: clamp(120px, 20vw, 188px);
+  height: clamp(120px, 20vw, 188px);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: #173a26;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.48),
+    0 0 0 7px rgba(255, 255, 255, 0.08),
+    inset 0 0 22px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.fx-ll.is-ready .fx-ll__lens {
+  opacity: 1;
+}
+
+.fx-ll.is-ready .fx-ll__lens.is-away {
+  opacity: 0;
+}
+
+.fx-ll__lens-art {
+  top: 0;
+  left: 0;
+  inset: auto;
+  background: #173a26;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.fx-ll__lens-art .fx-ll__scene {
+  filter: sepia(0.34) saturate(0.92) contrast(1.08) brightness(0.96);
+}
+
+.fx-ll__glint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55) 0 5%, rgba(255, 255, 255, 0.14) 14%, transparent 36%),
+    radial-gradient(circle at 72% 82%, rgba(255, 181, 120, 0.28), transparent 46%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fx-ll__lens-tag {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  z-index: 4;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(6, 16, 11, 0.64);
+  color: #fff2d8;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 600px) {
+  .fx-ll__frame {
+    min-height: 210px;
+    max-height: 42vh;
+  }
+
+  .fx-ll__hint {
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+
+  .fx-ll__badge {
+    top: 10px;
+    left: 10px;
+    font-size: 0.48rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ll__lens {
+    transition: none;
+  }
+}

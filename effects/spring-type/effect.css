@@ -1,0 +1,163 @@
+/* Spring Letters — per-letter spring physics on a kinetic headline. */
+.fx-st,
+.fx-st *,
+.fx-st *::before,
+.fx-st *::after { box-sizing: border-box; }
+
+.fx-st {
+  --st-lime: #c7f85a;
+  --st-gold: #ffb578;
+  --st-ink: #f3f6e9;
+  --st-muted: #a4b3a4;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 58% at 82% 8%, rgba(199, 248, 90, 0.15), transparent 66%),
+    radial-gradient(ellipse 50% 48% at 4% 96%, rgba(255, 181, 120, 0.11), transparent 70%),
+    #06100b;
+  color: var(--st-ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  touch-action: pan-y;
+}
+
+.fx-st::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(235, 248, 224, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 248, 224, 0.04) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 45%, #000 8%, transparent 74%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 45%, #000 8%, transparent 74%);
+  pointer-events: none;
+}
+
+.fx-st__stage {
+  width: min(100% - clamp(32px, 6vw, 64px), 940px);
+  padding: clamp(52px, 7vw, 86px) 0;
+}
+
+.fx-st__kicker {
+  margin: 0 0 clamp(14px, 2.2vw, 22px);
+  color: var(--st-lime);
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: clamp(0.56rem, 0.82vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-st__title {
+  margin: 0;
+  font-size: clamp(2.7rem, 8.8vw, 6.2rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+
+.fx-st__line {
+  display: block;
+  padding-bottom: 0.05em;
+}
+
+.fx-st__line--accent {
+  color: var(--st-gold);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.96em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  padding-bottom: 0.14em;
+}
+
+.fx-st__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.fx-st__char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.fx-st__copy {
+  max-width: 44ch;
+  margin: clamp(16px, 2.4vw, 24px) auto 0;
+  color: var(--st-muted);
+  font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+  line-height: 1.6;
+}
+
+.fx-st__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: clamp(14px, 2vw, 22px);
+  padding: 0 16px;
+  border: 1px solid rgba(235, 248, 224, 0.2);
+  border-radius: 999px;
+  background: rgba(243, 246, 233, 0.04);
+  color: var(--st-ink);
+  font: inherit;
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.fx-st__replay span {
+  color: var(--st-lime);
+  font-size: 0.95rem;
+}
+
+.fx-st__replay:hover {
+  border-color: rgba(199, 248, 90, 0.55);
+  background: rgba(199, 248, 90, 0.08);
+  color: var(--st-lime);
+}
+
+.fx-st__replay:focus-visible {
+  outline: 2px solid var(--st-lime);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .fx-st__title {
+    font-size: clamp(2.55rem, 12.4vw, 3.5rem);
+  }
+
+  .fx-st__copy {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-st__char {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .fx-st__replay {
+    display: none;
+  }
+
+  .fx-st__replay span {
+    transition: none;
+  }
+}

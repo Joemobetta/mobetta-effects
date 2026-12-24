@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mower Route — free demo | MoBetta Effects</title>
+  <meta name="description" content="Live demo of Mower Route: Draws a mowing route and rolls a tiny mower along it as the visitor scrolls, then reveals crisp lawn stripes.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mobetta-effects.pages.dev/effects/mower-line/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBetta Effects">
+  <meta property="og:title" content="Mower Route — free demo | MoBetta Effects">
+  <meta property="og:description" content="Live demo of Mower Route: Draws a mowing route and rolls a tiny mower along it as the visitor scrolls, then reveals crisp lawn stripes.">
+  <meta property="og:url" content="https://mobetta-effects.pages.dev/effects/mower-line/demo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>if (window.location.search.indexOf('embed=1') !== -1) document.documentElement.classList.add('is-embed');</script>
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <link rel="stylesheet" href="effect.css">
+</head>
+<body class="fx-demo">
+  <header class="fx-demo__bar">
+    <a class="fx-demo__back" href="../../index.html#effect-mower-line"><span aria-hidden="true">←</span> All effects</a>
+    <p class="fx-demo__label">MoBetta Effects <span aria-hidden="true">/</span> <strong>Mower Route</strong></p>
+  </header>
+
+  <main>
+    <section class="fx-mr" data-fx-mr aria-label="Scroll mower route">
+      <div class="fx-mr__track" data-mr-track>
+        <div class="fx-mr__stage" data-mr-stage>
+          <div class="fx-mr__head">
+            <p class="fx-mr__kicker">The four-step finish</p>
+            <h2 class="fx-mr__title">We mow a <em>clean line.</em></h2>
+          </div>
+
+          <div class="fx-mr__map" data-mr-map>
+            <svg class="fx-mr__svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A mowing route that visits mow, edge, trim, and blow steps">
+              <path class="fx-mr__trail" d="M70 245 C 120 120, 220 80, 280 165 S 400 280, 470 175 S 560 70, 640 110 S 735 180, 730 245" fill="none" stroke="rgba(243,246,233,0.22)" stroke-width="16" stroke-linecap="round"/>
+              <path class="fx-mr__line" data-mr-line d="M70 245 C 120 120, 220 80, 280 165 S 400 280, 470 175 S 560 70, 640 110 S 735 180, 730 245" fill="none" stroke="#c7f85a" stroke-width="8" stroke-linecap="round"/>
+              <circle class="fx-mr__dot" data-mr-dot r="8" cx="70" cy="245"/>
+              <circle class="fx-mr__dot" data-mr-dot r="8" cx="280" cy="165"/>
+              <circle class="fx-mr__dot" data-mr-dot r="8" cx="470" cy="175"/>
+              <circle class="fx-mr__dot" data-mr-dot r="8" cx="640" cy="110"/>
+              <g class="fx-mr__mower" data-mr-mower>
+                <circle r="20" fill="#ffb578" stroke="#06100b" stroke-width="4"/>
+                <rect x="-9" y="-6" width="18" height="11" rx="3" fill="#241109"/>
+                <path d="M-11 8 h22 M-5 -9 v5 M5 -9 v5" fill="none" stroke="#241109" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="fx-mr__done" data-mr-done>Stripe check complete</span>
+          </div>
+
+          <ol class="fx-mr__steps">
+            <li class="is-active" data-mr-step><span>01</span><div><strong>Mow</strong><small>Crisp lines, top to bottom</small></div></li>
+            <li data-mr-step><span>02</span><div><strong>Edge</strong><small>Clean walks and drives</small></div></li>
+            <li data-mr-step><span>03</span><div><strong>Trim</strong><small>Hedges shaped up</small></div></li>
+            <li data-mr-step><span>04</span><div><strong>Blow</strong><small>Every clipping gone</small></div></li>
+          </ol>
+
+          <p class="fx-mr__hint"><span aria-hidden="true">↓</span> Keep scrolling · <span data-mr-percent>0%</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="fx-demo__info" aria-labelledby="fx-info-title">
+    <p class="fx-demo__kicker">Free effect · Copy &amp; paste</p>
+    <div class="fx-demo__info-grid">
+      <div class="fx-demo__info-copy">
+        <h1 id="fx-info-title">Mower Route</h1>
+        <p class="fx-demo__desc">Draws a mowing route and rolls a tiny mower along it as the visitor scrolls, then reveals crisp lawn stripes.</p>
+      </div>
+      <div class="fx-demo__actions">
+        <button class="fx-copy-btn" type="button" data-copy-demo="mower-line" data-name="Mower Route" aria-label="Copy code for Mower Route">
+          <span class="fx-copy-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"></path></svg></span>
+          <span class="fx-copy-btn__text">Copy code</span>
+        </button>
+      </div>
+    </div>
+    <details class="fx-demo__snippet">
+      <summary>View the copy-paste snippet</summary>
+      <pre tabindex="0"><code data-demo-snippet>Loading snippet…</code></pre>
+    </details>
+    <p class="fx-demo__status" data-demo-status role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="effect.js"></script>
+  <script src="../../assets/js/demo-copy.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    MoBetta Effects — gallery
-   Renders the 8 free effect cards (with live iframe previews and copy-paste
+   Renders the 21 free effect cards (with live iframe previews and copy-paste
    snippet builders) and the 29 premium preview cards. Free snippet builds use
    each effect's own snippet.html, effect.css and effect.js, with local artwork
    turned into inline data URIs. Premium cards link to full demos and contact.
@@ -73,6 +73,111 @@
       desc: "A bold band of service names that scrolls forever and pauses when someone hovers over it.",
       fit: "Between sections, hero footer, service list",
       height: 440
+    }
+,
+    {
+      slug: "scroll-filmstrip",
+      name: "Scroll Filmstrip",
+      tags: ["Scroll", "Gallery"],
+      desc: "Pins a wide photo strip and glides it sideways as the visitor scrolls down, with a progress bar and numbered captions.",
+      fit: "Project gallery, seasonal work, service area",
+      height: 520
+    },
+    {
+      slug: "sticky-stack",
+      name: "Sticky Stack",
+      tags: ["Scroll", "Cards"],
+      desc: "Stacks four offer cards like a deck of lawn-care coupons, pinning each one as the next slides over it.",
+      fit: "Seasonal offers, service tiers, step-by-step plans",
+      height: 520
+    },
+    {
+      slug: "mower-line",
+      name: "Mower Route",
+      tags: ["Scroll", "SVG"],
+      desc: "Draws a mowing route and rolls a tiny mower along it as the visitor scrolls, then reveals crisp lawn stripes.",
+      fit: "Process, service area, how-it-works",
+      height: 480
+    },
+    {
+      slug: "magnet-cta",
+      name: "Magnet CTA",
+      tags: ["Pointer", "Button"],
+      desc: "A bold quote button leans toward the pointer and pulls three service chips along with it, then springs back.",
+      fit: "Hero call-to-action, booking buttons, phone links",
+      height: 440
+    },
+    {
+      slug: "liquid-lens",
+      name: "Liquid Lens",
+      tags: ["Hover", "Distortion"],
+      desc: "A glassy lens follows the pointer over the lawn scene and bends the view like water, while the crisp finish stays underneath.",
+      fit: "Before/after photos, featured work, gallery",
+      height: 480
+    },
+    {
+      slug: "foil-tilt",
+      name: "Foil Tilt Ticket",
+      tags: ["3D", "Pointer"],
+      desc: "A lawn-care club ticket tilts in 3D with the pointer while a gold foil glare slides across its face.",
+      fit: "Membership cards, seasonal passes, gift cards",
+      height: 480
+    },
+    {
+      slug: "dot-constellation",
+      name: "Dot Constellation",
+      tags: ["Canvas", "Interactive"],
+      desc: "Glowing gold and green dots drift across a dark sky and link up when they come close, with a headline in the middle.",
+      fit: "Hero backdrops, tech-forward service pages, dark sections",
+      height: 480
+    },
+    {
+      slug: "liquid-gold",
+      name: "Liquid Gold",
+      tags: ["WebGL", "Background"],
+      desc: "A real WebGL shader pours slow liquid gold and deep green across the background, and leans toward the pointer.",
+      fit: "Premium hero backdrops, launch pages, seasonal offers",
+      height: 500
+    },
+    {
+      slug: "blob-reveal",
+      name: "Blob Reveal",
+      tags: ["SVG", "Mask"],
+      desc: "An organic blob mask drifts over a lawn scene and morphs between a dull before and a fresh after as you drag or move.",
+      fit: "Before/after results, seasonal transformations, hero visuals",
+      height: 480
+    },
+    {
+      slug: "spring-type",
+      name: "Spring Letters",
+      tags: ["Typography", "Motion"],
+      desc: "A bold headline bounces in letter by letter on real springs, and each letter jumps when the pointer brushes it.",
+      fit: "Hero headlines, offer banners, service intros",
+      height: 440
+    },
+    {
+      slug: "odometer",
+      name: "Rolling Odometer",
+      tags: ["Numbers", "Scroll"],
+      desc: "Counts up like a mechanical odometer, with each digit wheel rolling into place as the stats enter view.",
+      fit: "Jobs completed, happy neighbors, years in business",
+      height: 440
+    },
+    {
+      slug: "spotlight-grid",
+      name: "Spotlight Grid",
+      tags: ["Cursor", "Gallery"],
+      desc: "A moving spotlight reveals a grid of rich lawn and home scenes from the dark, and follows the pointer or finger across the grid.",
+      fit: "Portfolio grid, service gallery, showcase sections",
+      height: 520
+    },
+    {
+      slug: "scratch-reveal",
+      name: "Scratch & Save",
+      tags: ["Canvas", "Offer"],
+      desc: "Scratches off a gold foil layer with a finger or mouse to reveal a seasonal lawn-care offer. A button reveals it too.",
+      fit: "Seasonal promos, coupon offers, launch reveals",
+      height: 500
     }
   ];
 
@@ -602,9 +707,52 @@
       });
   }
 
+  function setupFrameVisibility() {
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.effect-card__stage iframe, .premium-card__stage iframe'));
+    if (!frames.length) return;
+
+    var origin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*';
+    var visibleMap = new Map();
+
+    function notify(frame, visible) {
+      try {
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage({ type: 'mobetta:visibility', visible: visible }, origin);
+        }
+      } catch (error) {
+        /* The preview is not ready yet; the load handler will retry. */
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var frame = entry.target;
+          visibleMap.set(frame, entry.isIntersecting);
+          notify(frame, entry.isIntersecting);
+        });
+      }, { rootMargin: '120px 0px', threshold: 0.01 });
+
+      frames.forEach(function (frame) {
+        visibleMap.set(frame, true);
+        frame.addEventListener('load', function () {
+          notify(frame, visibleMap.get(frame) !== false);
+        });
+        observer.observe(frame);
+      });
+    } else {
+      frames.forEach(function (frame) {
+        frame.addEventListener('load', function () {
+          notify(frame, true);
+        });
+      });
+    }
+  }
+
   function init() {
     renderCards();
     renderPremiumCards();
+    setupFrameVisibility();
 
     if (grid) {
       grid.addEventListener('click', function (event) {
