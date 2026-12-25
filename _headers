@@ -1,0 +1,4 @@
+# Keep this site out of Google search so it does not compete with
+# joemobetta.com's lawn care and home services pages.
+/*
+  X-Robots-Tag: noindex, nofollow

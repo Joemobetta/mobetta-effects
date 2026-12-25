@@ -2,6 +2,8 @@
 
 A free and premium special effects library for small business websites, made by [Joegetta MoBetta LLC](https://joemobetta.com) in Gladstone, Missouri.
 
+This site is linked from [joemobetta.com/projects](https://joemobetta.com/projects) and is hidden from Google (`noindex`) so it does not compete with Joegetta MoBetta’s lawn care and home services pages.
+
 The gallery includes **21 free copy-paste effects** and **29 premium effects** with live demos, plus **website development and personal web design** for business owners. Open the gallery, try any effect live, press **Copy code** on a free effect, and paste one block of HTML, CSS, and vanilla JavaScript into any page. No frameworks or build step. Premium effects are set up personally by Joe.
 
 ---
@@ -30,8 +32,9 @@ npx serve .
 .
 ├── index.html                  # Landing page: 21 free cards, 29 premium previews, services, FAQ
 ├── README.md
-├── robots.txt                  # Crawler rules + sitemap URL
-├── sitemap.xml                 # Homepage + 50 demo URLs (clean /effects/<slug>/demo)
+├── robots.txt                  # Crawler rules, no sitemap URL (site is noindex)
+├── sitemap.xml                 # Empty sitemap (all pages are noindex)
+├── _headers                    # Cloudflare Pages header: X-Robots-Tag noindex, nofollow
 ├── wrangler.toml               # Cloudflare Pages config: repo root, no build step
 ├── assets/
 │   ├── favicon.svg
@@ -166,6 +169,7 @@ No prices or delivery terms are listed on the site. Visitors are sent to Joe for
 | Website | [joemobetta.com](https://joemobetta.com) |
 | Services | [joemobetta.com/services](https://joemobetta.com/services) |
 | Request page | [joemobetta.com/request](https://joemobetta.com/request) |
+| Projects | [joemobetta.com/projects](https://joemobetta.com/projects) |
 
 ---
 
@@ -324,10 +328,10 @@ Premium metadata lives in the `PREMIUM_EFFECTS` array in `assets/js/gallery.js` 
 When you add or change an effect (free or premium), update these places by hand so the docs, SEO, and counts stay honest:
 
 - `index.html`: the `<noscript>` demo links (free and premium), hero stats (`50` / `21` / `29`), section counts, FAQ answers, and the JSON-LD `ItemList` items.
-- `sitemap.xml`: add or remove the clean demo URL (`https://mobetta-effects.pages.dev/effects/<slug>/demo`) and update `<lastmod>`.
+- `effects/<slug>/demo.html`: keep `<meta name="robots" content="noindex, nofollow">`. The `_headers` file also sends `X-Robots-Tag: noindex, nofollow` for every path. Keep `sitemap.xml` empty so Google drops the site from search instead of listing it.
 - `README.md`: the free or premium table and the accessibility notes.
 
-Free demo pages carry a canonical URL and social meta tags; premium demo pages already have them from the effect writer.
+Free demo pages carry a canonical URL and social meta tags; premium demo pages already have them from the effect writer. Both also carry the `noindex, nofollow` robots meta tag.
 
 ### 6. Check before you ship
 
@@ -354,17 +358,23 @@ The generated text is cached in memory for that page view, so pressing Copy agai
 
 ## SEO and sharing
 
-The landing page and demos include:
+This site is intentionally hidden from Google so it does not confuse Joegetta MoBetta’s lawn care and home services pages on `joemobetta.com`.
+
+- **Noindex on every page**: the homepage and all 50 demo pages use `<meta name="robots" content="noindex, nofollow">`.
+- **Noindex header**: `_headers` sends `X-Robots-Tag: noindex, nofollow` for `/*` on Cloudflare Pages.
+- **Empty sitemap**: `sitemap.xml` has no URLs, and `robots.txt` has no sitemap reference.
+- **Crawlers stay allowed**: `robots.txt` does not block Google, so Google can read the noindex tags and drop the site.
+
+The landing page and demos also include:
 
 - **Unique titles and descriptions** for the homepage, free demos, and premium demos.
 - **Canonical URLs** using clean `/effects/<slug>/demo` paths (Cloudflare Pages redirects `.html` demo URLs to the clean form).
 - **Open Graph and Twitter cards** with `assets/og-image.png` (1200x630).
 - **JSON-LD structured data** on the homepage: `Organization` (contact, location, services, sameAs), `WebSite`, `WebPage`, `ItemList` for the 29 premium effects, `ItemList` for the 21 free effects, `ItemList` of 3 `Service` entries, and `FAQPage` that matches the visible FAQ.
-- **`robots.txt`** and **`sitemap.xml`** with the homepage plus all 50 demo URLs.
 - **Crawlable fallback content**: the visible FAQ, service descriptions, and `<noscript>` lists of every demo link.
 - **One `h1`**, logical `h2`/`h3` headings, descriptive link text, `mailto:` and `tel:` contact links, and lazy-loaded demo iframes.
 
-When you change copy, effect counts, or demo slugs, update the homepage JSON-LD, `<noscript>` lists, and `sitemap.xml` at the same time. Validate the JSON-LD after edits.
+When you change copy, effect counts, or demo slugs, update the homepage JSON-LD and `<noscript>` lists at the same time. Keep `sitemap.xml` empty and the `noindex` tags in place. Validate the JSON-LD after edits.
 
 ---
 
@@ -400,7 +410,7 @@ CI=1 npx wrangler pages deploy --branch main
 
 ### Option C: direct upload
 
-In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `assets/`, `effects/`, `robots.txt`, and `sitemap.xml`. Do not upload `.build`, `.wrangler`, or hidden `.git` files.
+In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `_headers`, `assets/`, `effects/`, `robots.txt`, and `sitemap.xml`. Do not upload `.build`, `.wrangler`, or hidden `.git` files.
 
 The site needs no environment variables, no functions, and no server.
 

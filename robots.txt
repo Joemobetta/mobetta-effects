@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mobetta-effects.pages.dev/sitemap.xml
+# This site uses noindex tags and X-Robots-Tag headers. Keep it crawlable
+# so search engines can see those tags and drop it from search results.
