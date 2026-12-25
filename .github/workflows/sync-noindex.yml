@@ -1,0 +1,123 @@
+name: Sync noindex and projects link
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-noindex.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: ${{ !contains(github.event.head_commit.message, 'Remove temporary sync workflow') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply changes
+        run: |
+          python3 - <<'APPLY_SCRIPT'
+          from pathlib import Path
+          import json, re, xml.etree.ElementTree as ET
+
+          root = Path('.')
+          pages = [root / 'index.html'] + sorted((root / 'effects').glob('*/demo.html'))
+          for p in pages:
+              s = p.read_text(encoding='utf-8')
+              if p.parent.name == '_template':
+                  if 'name="robots"' not in s:
+                      old = '  <meta name="description" content="Live demo of My Effect.">\n'
+                      assert old in s, p
+                      s = s.replace(old, old + '  <meta name="robots" content="noindex, nofollow">\n', 1)
+                      p.write_text(s, encoding='utf-8')
+                  continue
+              if 'index, follow, max-image-preview:large' in s:
+                  s = s.replace('index, follow, max-image-preview:large', 'noindex, nofollow')
+              assert '<meta name="robots" content="noindex, nofollow">' in s, p
+              p.write_text(s, encoding='utf-8')
+
+          (root / '_headers').write_text("""# Keep this site out of Google search so it does not compete with
+          # joemobetta.com's lawn care and home services pages.
+          /*
+            X-Robots-Tag: noindex, nofollow
+          """, encoding='utf-8')
+
+          (root / 'robots.txt').write_text("""User-agent: *
+          Allow: /
+
+          # This site uses noindex tags and X-Robots-Tag headers. Keep it crawlable
+          # so search engines can see those tags and drop it from search results.
+          """, encoding='utf-8')
+
+          (root / 'sitemap.xml').write_text("""<?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          </urlset>
+          """, encoding='utf-8')
+
+          p = root / 'index.html'
+          s = p.read_text(encoding='utf-8')
+          old = 'You can also see Joegetta MoBetta’s local home services at <a href="https://joemobetta.com" target="_blank" rel="noopener">joemobetta.com</a>.</p>'
+          new = 'You can also see Joegetta MoBetta’s local home services at <a href="https://joemobetta.com" target="_blank" rel="noopener">joemobetta.com</a>, or browse Joseph’s projects at <a href="https://joemobetta.com/projects" target="_blank" rel="noopener">joemobetta.com/projects</a>.</p>'
+          if 'browse Joseph’s projects' not in s:
+              assert old in s
+              s = s.replace(old, new, 1)
+          old = '        <a href="#faq">FAQ</a>\n        <a href="README.md">README</a>\n'
+          new = '        <a href="#faq">FAQ</a>\n        <a href="https://joemobetta.com/projects" target="_blank" rel="noopener">Projects</a>\n        <a href="README.md">README</a>\n'
+          if 'rel="noopener">Projects</a>' not in s:
+              assert old in s
+              s = s.replace(old, new, 1)
+          p.write_text(s, encoding='utf-8')
+
+          p = root / 'README.md'
+          s = p.read_text(encoding='utf-8')
+          reps = [
+          (
+          "A free and premium special effects library for small business websites, made by [Joegetta MoBetta LLC](https://joemobetta.com) in Gladstone, Missouri.\n",
+          "A free and premium special effects library for small business websites, made by [Joegetta MoBetta LLC](https://joemobetta.com) in Gladstone, Missouri.\n\nThis site is linked from [joemobetta.com/projects](https://joemobetta.com/projects) and is hidden from Google (`noindex`) so it does not compete with Joegetta MoBetta’s lawn care and home services pages.\n"
+          ),
+          (
+          "├── robots.txt                  # Crawler rules + sitemap URL\n├── sitemap.xml                 # Homepage + 50 demo URLs (clean /effects/<slug>/demo)\n",
+          "├── robots.txt                  # Crawler rules, no sitemap URL (site is noindex)\n├── sitemap.xml                 # Empty sitemap (all pages are noindex)\n├── _headers                    # Cloudflare Pages header: X-Robots-Tag noindex, nofollow\n"
+          ),
+          (
+          "| Request page | [joemobetta.com/request](https://joemobetta.com/request) |\n",
+          "| Request page | [joemobetta.com/request](https://joemobetta.com/request) |\n| Projects | [joemobetta.com/projects](https://joemobetta.com/projects) |\n"
+          ),
+          (
+          "- `sitemap.xml`: add or remove the clean demo URL (`https://mobetta-effects.pages.dev/effects/<slug>/demo`) and update `<lastmod>`.\n",
+          "- `effects/<slug>/demo.html`: keep `<meta name=\"robots\" content=\"noindex, nofollow\">`. The `_headers` file also sends `X-Robots-Tag: noindex, nofollow` for every path. Keep `sitemap.xml` empty so Google drops the site from search instead of listing it.\n"
+          ),
+          (
+          "Free demo pages carry a canonical URL and social meta tags; premium demo pages already have them from the effect writer.\n",
+          "Free demo pages carry a canonical URL and social meta tags; premium demo pages already have them from the effect writer. Both also carry the `noindex, nofollow` robots meta tag.\n"
+          ),
+          (
+          "The landing page and demos include:\n\n- **Unique titles and descriptions** for the homepage, free demos, and premium demos.\n- **Canonical URLs** using clean `/effects/<slug>/demo` paths (Cloudflare Pages redirects `.html` demo URLs to the clean form).\n- **Open Graph and Twitter cards** with `assets/og-image.png` (1200x630).\n- **JSON-LD structured data** on the homepage: `Organization` (contact, location, services, sameAs), `WebSite`, `WebPage`, `ItemList` for the 29 premium effects, `ItemList` for the 21 free effects, `ItemList` of 3 `Service` entries, and `FAQPage` that matches the visible FAQ.\n- **`robots.txt`** and **`sitemap.xml`** with the homepage plus all 50 demo URLs.\n- **Crawlable fallback content**: the visible FAQ, service descriptions, and `<noscript>` lists of every demo link.\n- **One `h1`**, logical `h2`/`h3` headings, descriptive link text, `mailto:` and `tel:` contact links, and lazy-loaded demo iframes.\n\nWhen you change copy, effect counts, or demo slugs, update the homepage JSON-LD, `<noscript>` lists, and `sitemap.xml` at the same time. Validate the JSON-LD after edits.\n",
+          "This site is intentionally hidden from Google so it does not confuse Joegetta MoBetta’s lawn care and home services pages on `joemobetta.com`.\n\n- **Noindex on every page**: the homepage and all 50 demo pages use `<meta name=\"robots\" content=\"noindex, nofollow\">`.\n- **Noindex header**: `_headers` sends `X-Robots-Tag: noindex, nofollow` for `/*` on Cloudflare Pages.\n- **Empty sitemap**: `sitemap.xml` has no URLs, and `robots.txt` has no sitemap reference.\n- **Crawlers stay allowed**: `robots.txt` does not block Google, so Google can read the noindex tags and drop the site.\n\nThe landing page and demos also include:\n\n- **Unique titles and descriptions** for the homepage, free demos, and premium demos.\n- **Canonical URLs** using clean `/effects/<slug>/demo` paths (Cloudflare Pages redirects `.html` demo URLs to the clean form).\n- **Open Graph and Twitter cards** with `assets/og-image.png` (1200x630).\n- **JSON-LD structured data** on the homepage: `Organization` (contact, location, services, sameAs), `WebSite`, `WebPage`, `ItemList` for the 29 premium effects, `ItemList` for the 21 free effects, `ItemList` of 3 `Service` entries, and `FAQPage` that matches the visible FAQ.\n- **Crawlable fallback content**: the visible FAQ, service descriptions, and `<noscript>` lists of every demo link.\n- **One `h1`**, logical `h2`/`h3` headings, descriptive link text, `mailto:` and `tel:` contact links, and lazy-loaded demo iframes.\n\nWhen you change copy, effect counts, or demo slugs, update the homepage JSON-LD and `<noscript>` lists at the same time. Keep `sitemap.xml` empty and the `noindex` tags in place. Validate the JSON-LD after edits.\n"
+          ),
+          (
+          "In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `assets/`, `effects/`, `robots.txt`, and `sitemap.xml`. Do not upload `.build`, `.wrangler`, or hidden `.git` files.\n",
+          "In **Workers & Pages → Create → Pages → Upload assets**, upload the folder that contains `index.html`, `_headers`, `assets/`, `effects/`, `robots.txt`, and `sitemap.xml`. Do not upload `.build`, `.wrangler`, or hidden `.git` files.\n"
+          ),
+          ]
+          for old, new in reps:
+              if old in s:
+                  s = s.replace(old, new, 1)
+          p.write_text(s, encoding='utf-8')
+
+          for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (root / 'index.html').read_text(encoding='utf-8'), re.S):
+              json.loads(block)
+          ET.parse(root / 'sitemap.xml')
+          print('MoBetta Effects files updated.')
+          APPLY_SCRIPT
+      - name: Commit changes and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Hide site from search and link projects page"
+          git rm .github/workflows/sync-noindex.yml
+          git commit -m "Remove temporary sync workflow"
+          git push origin HEAD:main
